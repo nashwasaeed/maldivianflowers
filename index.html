@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Island — flowers of the Maldives</title>
+<meta name="description" content="Pick flowers from a Maldivian island garden and arrange them into a bouquet.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IM+Fell+English:ital@0;1&amp;family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.frond{position:absolute;pointer-events:none;transition:opacity .5s ease}
+.pl{position:absolute;background:none;border:0;padding:0;margin:0;pointer-events:none;transform-origin:50% 100%;animation:sway 6.5s ease-in-out infinite;transition:opacity 1.4s ease}
+.pl.lf{transform-origin:50% 94%}
+.pl .hd{position:absolute;left:0;top:0;width:100%;aspect-ratio:1/1;display:block;pointer-events:auto;cursor:pointer;border-radius:50%;transition:transform .45s ease,opacity .45s ease;filter:drop-shadow(0 5px 6px var(--fsh))}
+.pl .hd img{display:block;width:100%;height:100%;pointer-events:none;transition:transform .25s ease}
+.pl:hover .hd img{transform:scale(1.08)}
+.pl .stm{position:absolute;left:50%;bottom:0;width:max(2px,calc(var(--u) * .07));margin-left:max(-1px,calc(var(--u) * -.035));background:linear-gradient(var(--stemT),var(--stemB));border-radius:2px;pointer-events:none}
+.pl .lv{position:absolute;left:50%;transform-origin:50% 100%;pointer-events:none;filter:var(--leafF)}
+.pl::after{content:'';position:absolute;left:50%;bottom:calc(var(--u) * -.1);width:calc(var(--u) * .95);height:calc(var(--u) * .24);transform:translateX(-50%);background:radial-gradient(ellipse at center,var(--fsh),transparent 70%);pointer-events:none;z-index:-1}
+.pl.lf::after{width:calc(var(--u) * 1.6);bottom:calc(var(--u) * -.16)}
+.pl.lf .hd{top:0;height:100%;border-radius:0;filter:drop-shadow(0 6px 7px var(--fsh))}
+.pl:focus-visible .hd{outline:2px solid var(--accent);outline-offset:3px}
+.pl.picked{opacity:0;transition:opacity .5s ease}
+.pl.picked .hd{transform:translateY(-26px) scale(.35);opacity:0}
+.pl.picked::after{opacity:0}
+@keyframes sway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+.toastA{animation:toastA 2.8s ease forwards}
+.toastB{animation:toastB 2.8s ease forwards}
+@keyframes toastA{0%{opacity:0;transform:translate(-50%,10px)}12%{opacity:1;transform:translate(-50%,0)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+@keyframes toastB{0%{opacity:0;transform:translate(-50%,10px)}12%{opacity:1;transform:translate(-50%,0)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+.dock{transition:border-color .2s ease}
+.dock:hover{border-color:var(--accent)}
+.dock:focus-visible,.btn:focus-visible,.tray:focus-visible,textarea:focus-visible,.bl:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn{font:500 13px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;min-height:44px;padding:0 18px;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:3px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.btn:hover{background:var(--hover);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.chip{font:500 12px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:99px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease;backdrop-filter:blur(8px)}
+.chip:hover{color:var(--ink);border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.tray{aspect-ratio:1/1;min-width:44px;width:100%;padding:5px;border:1px solid var(--line);background:var(--hover);border-radius:4px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.tray:hover{border-color:var(--accent)}
+.tray img{display:block;width:100%;height:100%}
+.bl{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 5px var(--fsh))}
+.bl:active{cursor:grabbing}
+.bl.sel{outline:1.5px solid var(--accent);outline-offset:4px}
+.lbl{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.disp{font-family:var(--disp);font-style:var(--dstyle);font-weight:500}
+.ttl{font-family:var(--title);font-style:var(--dstyle);font-weight:500;color:var(--accent);letter-spacing:var(--ttrack)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scrim{animation:fadeIn .25s ease}
+.card{position:relative;width:100%;max-width:1080px;height:100%;max-height:800px;background:var(--card);border:1px solid var(--line2);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.38);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden;animation:cardIn .35s cubic-bezier(.2,.8,.2,1)}
+.paneL{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:20px 20px 8px;background:radial-gradient(ellipse at 50% 55%,var(--hover),transparent 72%)}
+.selbar{grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;min-height:96px;padding:6px 24px 18px;box-sizing:border-box}
+.paneR{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
+.paneR .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:24px 24px 14px 28px}
+.paneR .x{width:44px;padding:0;border:0;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:-8px -10px 0 0}
+.tabs{display:flex;gap:4px;padding:0 24px 0 28px;border-bottom:1px solid var(--line)}
+.tab{font:500 12px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 14px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.paneR .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 24px 16px 28px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.sec{display:flex;flex-direction:column;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.hint{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.trays{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.paneR .foot{display:flex;flex-wrap:wrap;gap:10px;padding:14px 24px 18px 28px;border-top:1px solid var(--line);background:var(--card)}
+.x2wrap{display:none}
+.btn.sm{min-height:36px;padding:0 12px;font-size:12px}
+.bl{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),width .3s ease,height .3s ease}
+.sg,.lf2{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),width .5s ease,height .5s ease}
+[data-drag="1"] .bl,[data-drag="1"] .sg,[data-drag="1"] .lf2{transition:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+.card{display:block;overflow-y:auto;overflow-x:hidden;max-height:none;height:100%}
+.x2wrap{display:block;position:sticky;top:8px;height:0;z-index:6;text-align:right;padding-right:8px}
+.x2{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border-radius:50%}
+.paneR .x{display:none}
+.paneL{padding:16px 12px 4px}
+.selbar{padding:6px 16px 14px;min-height:0}
+.paneR{border-left:0;border-top:1px solid var(--line);min-height:auto}
+.paneR .scroll{overflow:visible}
+.paneR .foot{position:sticky;bottom:0}
+.tabs{position:sticky;top:0;background:var(--card);z-index:2}
+}
+@media (prefers-reduced-motion: reduce){.scrim,.card,.bl,.sg,.lf2{animation:none;transition:none}}
+@media (prefers-reduced-motion: reduce){.pl,.toastA,.toastB{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<main class="root" style="position: relative; width: 100%; height: 100vh; min-height: 640px; overflow: hidden; background-color: {{T.ground}}; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--ink); --u: clamp(46px, 5.4vw, 84px); --ink: {{T.ink}}; --muted: {{T.muted}}; --accent: {{T.accent}}; --onaccent: {{T.onaccent}}; --panel: {{T.panel}}; --line: {{T.line}}; --line2: {{T.line2}}; --hover: {{T.hover}}; --card: {{T.card}}; --disp: {{T.disp}}; --title: {{T.title}}; --dstyle: {{T.dstyle}}; --ttrack: {{T.ttrack}}; --fsh: {{T.fsh}}; --stemT: {{T.stemT}}; --stemB: {{T.stemBot}}; --leafF: {{T.leafFilter}}">
+
+<img src="{{T.garden}}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: {{T.vignette}}"></div>
+
+<div aria-hidden="true">
+<sc-for list="{{fronds}}" as="fr" hint-placeholder-count="4">
+<img class="frond" src="{{fr.src}}" alt="" draggable="false" style="left: {{fr.x}}%; top: {{fr.y}}%; width: {{fr.w}}px; opacity: {{T.frondOp}}; filter: {{T.frondFilter}}; transform: translate(-50%,-50%) rotate({{fr.rot}}deg) scaleX({{fr.flip}})">
+</sc-for>
+</div>
+
+<div role="region" aria-label="The garden" style="position: absolute; inset: 0">
+<sc-for list="{{plantsL}}" as="f" hint-placeholder-count="10">
+<button class="pl lf {{f.cls}}" type="button" aria-label="Pick {{f.name}}, {{f.en}}" disabled="{{f.picked}}" onClick="{{f.pick}}" style="left: {{f.x}}%; top: {{f.y}}%; width: calc(var(--u) * {{f.w}}); height: calc(var(--u) * {{f.w}}); margin-left: calc(var(--u) * {{f.ml}}); margin-top: calc(var(--u) * {{f.mt}}); z-index: {{f.z}}; animation-delay: {{f.delay}}s"><span class="hd"><img src="{{f.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}"></span></button>
+</sc-for>
+<sc-for list="{{plantsF}}" as="f" hint-placeholder-count="40">
+<button class="pl {{f.cls}}" type="button" aria-label="Pick {{f.name}}, {{f.en}}" disabled="{{f.picked}}" onClick="{{f.pick}}" style="left: {{f.x}}%; top: {{f.y}}%; width: calc(var(--u) * {{f.w}}); height: calc(var(--u) * {{f.h}}); margin-left: calc(var(--u) * {{f.ml}}); margin-top: calc(var(--u) * {{f.mt}}); z-index: {{f.z}}; animation-delay: {{f.delay}}s"><span class="stm" style="top: calc(var(--u) * {{f.hr}})"></span><img class="lv" src="{{f.leaf}}" alt="" draggable="false" style="top: calc(var(--u) * {{f.l1}}); width: calc(var(--u) * {{f.lw}}); transform: translate(-50%,-100%) rotate(-58deg)"><img class="lv" src="{{f.leaf}}" alt="" draggable="false" style="top: calc(var(--u) * {{f.l2}}); width: calc(var(--u) * {{f.lw}}); transform: translate(-50%,-100%) rotate(54deg)"><span class="hd"><img src="{{f.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}; transform: rotate({{f.rot}}deg)"></span></button>
+</sc-for>
+</div>
+
+<div style="position: absolute; top: 24px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; pointer-events: none; z-index: 5000">
+<header style="max-width: 320px; padding: 18px 20px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(8px); pointer-events: auto">
+<p class="lbl">Flowers of the Maldives</p>
+<h1 class="ttl" style="margin: 6px 0 0; font-size: {{T.t1}}; line-height: 1.02">A Little Island</h1>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted)">Wander the garden and pick what you like. Picked plants grow back.</p>
+</header>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto">
+<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Style · optional</p>
+<div role="group" aria-label="Style of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="5">
+<button type="button" class="chip {{th.cls}}" aria-pressed="{{th.on}}" onClick="{{th.pick}}">{{th.label}}</button>
+</sc-for>
+</div>
+<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Season · optional</p>
+<div role="group" aria-label="Season of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<sc-for list="{{seasons}}" as="se" hint-placeholder-count="3">
+<button type="button" class="chip {{se.cls}}" aria-pressed="{{se.on}}" onClick="{{se.pick}}">{{se.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div class="{{toastCls}}" aria-hidden="true" style="position: absolute; {{toastPos}}; left: {{toastLeft}}; transform: translateX(-50%); min-width: 250px; max-width: 80vw; padding: 13px 22px 14px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; text-align: center; pointer-events: none; backdrop-filter: blur(8px); z-index: 9500">
+<div class="ttl" style="font-size: 28px; line-height: 1.1">{{toastTitle}}</div>
+<div style="margin-top: 4px; font-size: 13px; color: var(--ink)">{{toastSub}}</div>
+<sc-if value="{{toastHasTag}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 9px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">{{toastTag}}</div></sc-if>
+</div>
+</sc-if>
+
+<button class="btn" type="button" aria-label="Shuffle a curated bouquet" onClick="{{shuffleFromGarden}}" style="position: absolute; right: 24px; bottom: 102px; z-index: 5000; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: var(--panel); backdrop-filter: blur(8px)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
+Shuffle a bouquet
+</button>
+
+<button class="dock" type="button" aria-label="{{dockLabel}}" onClick="{{openCard}}" style="position: absolute; right: 24px; bottom: 24px; z-index: 5000; display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 8px 22px 8px 16px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; color: var(--ink); cursor: pointer; backdrop-filter: blur(8px)">
+<img src="{{vase.full}}" alt="" style="width: 40px; height: 42px">
+<span style="text-align: left"><span class="ttl" style="display: block; font-size: 24px; line-height: 1">Your bouquet</span><span style="display: block; margin-top: 5px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted)">{{dockCount}}</span></span>
+</button>
+
+<p class="sr" role="status">{{status}}</p>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; z-index: 9000; background: {{T.scrim}}; display: flex; align-items: center; justify-content: center; padding: clamp(8px, 2.4vh, 28px) clamp(8px, 2vw, 24px); box-sizing: border-box">
+<div class="card" role="dialog" aria-modal="true" aria-labelledby="bq-title" onKeyDown="{{onDialogKey}}">
+
+<div class="x2wrap"><button type="button" aria-label="Close and go back to the garden" onClick="{{closeCard}}" class="btn x2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+
+<div class="paneL">
+<div data-stage="1" data-drag="{{dragOn}}" onClick="{{deselect}}" style="position: relative; width: min(100%, 460px, calc((100vh - 290px) * 0.742)); aspect-ratio: 460 / 620; container-type: inline-size; overflow: visible; border-radius: 6px; background: {{T.stage}}; flex: 0 0 auto">
+
+<div aria-hidden="true" style="position: absolute; left: {{shadow.l}}cqw; top: {{shadow.t}}cqw; width: {{shadow.w}}cqw; height: {{shadow.h}}cqw; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), transparent 70%); pointer-events: none"></div>
+<img src="{{vase.back}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none">
+
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="0">
+<div class="sg" aria-hidden="true" style="position: absolute; left: {{s.x}}cqw; top: {{s.y}}cqw; width: {{s.w}}cqw; height: {{s.h}}cqw; margin-top: {{s.mt}}cqw; transform-origin: 0 50%; transform: rotate({{s.a}}deg); background: {{s.c}}; border-radius: 99px; pointer-events: none; z-index: {{s.z}}"></div>
+</sc-for>
+
+<sc-for list="{{leaves}}" as="l" hint-placeholder-count="0">
+<img class="lf2" aria-hidden="true" src="{{l.src}}" alt="" draggable="false" style="position: absolute; left: {{l.x}}cqw; top: {{l.y}}cqw; width: {{l.w}}cqw; height: {{l.h}}cqw; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate({{l.a}}deg); filter: {{T.leafFilter}}; pointer-events: none; z-index: {{l.z}}">
+</sc-for>
+
+<sc-for list="{{blooms}}" as="b" hint-placeholder-count="0">
+<button type="button" class="bl {{b.cls}}" aria-label="{{b.label}}" onPointerDown="{{b.down}}" onPointerMove="{{b.move}}" onPointerUp="{{b.up}}" onPointerCancel="{{b.up}}" onKeyDown="{{b.key}}" onClick="{{b.click}}" style="left: {{b.x}}cqw; top: {{b.y}}cqw; width: {{b.d}}cqw; height: {{b.d}}cqw; margin-left: {{b.ml}}cqw; margin-top: {{b.mt}}cqw; transform-origin: 50% {{b.oy}}%; transform: rotate({{b.rot}}deg); z-index: {{b.z}}"><img src="{{b.src}}" alt="" draggable="false" style="display: block; width: 100%; height: 100%; pointer-events: none; filter: {{T.flowerFilter}}"></button>
+</sc-for>
+
+<img src="{{vase.front}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none; z-index: 999999">
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ true }}">
+<p class="disp" style="position: absolute; left: 0; right: 0; top: 30%; margin: 0; padding: 0 24px; text-align: center; font-size: 28px; line-height: 1.25; color: var(--muted); pointer-events: none">An empty vase.<br>Choose from the tray.</p>
+</sc-if>
+</div>
+</div>
+
+<div class="selbar" aria-live="polite">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<span class="disp" style="font-size: 26px; line-height: 1.05; color: var(--ink)">{{selName}}</span>
+<span style="font-size: 13px; color: var(--muted)">{{selSub}} · {{selSize}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" class="btn sm" onClick="{{turnLeft}}">Turn left</button>
+<button type="button" class="btn sm" onClick="{{turnRight}}">Turn right</button>
+<button type="button" class="btn sm" onClick="{{smaller}}">Smaller</button>
+<button type="button" class="btn sm" onClick="{{larger}}">Larger</button>
+<button type="button" class="btn sm" onClick="{{duplicate}}">Copy</button>
+<button type="button" class="btn sm" onClick="{{removeSel}}">Remove</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center">Drag a stem to move it. Select one to turn, resize or remove it. Arrow keys nudge, Delete removes.</p>
+</sc-if>
+</div>
+
+<div class="paneR">
+<div class="head">
+<div style="min-width: 0">
+<p class="lbl">Composition</p>
+<h2 id="bq-title" class="ttl" style="margin: 4px 0 0; font-size: {{T.t2}}; line-height: 1">Your bouquet</h2>
+<p style="margin: 8px 0 0; font-size: 13.5px; color: var(--muted)">{{countText}}</p>
+</div>
+<button type="button" aria-label="Close and go back to the garden" onClick="{{closeCard}}" class="btn x">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Bouquet sections">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button type="button" role="tab" class="tab {{tb.cls}}" aria-selected="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}</button>
+</sc-for>
+</div>
+
+<div class="scroll">
+
+<sc-if value="{{tabCompose}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<p class="lbl">Curated for you</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<button type="button" class="btn primary" onClick="{{shuffle}}" style="display: inline-flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
+Shuffle
+</button>
+<span class="disp" style="font-size: 22px; line-height: 1.1; color: var(--ink)">{{shuffleNote}}</span>
+</div>
+<p class="hint">One colour story each time: focal blooms, supporting flowers, fillers and greens. Undo brings your own back.</p>
+</div>
+<div class="sec">
+<p class="lbl">Seasonal bouquet</p>
+<div role="group" aria-label="Seasonal bouquets" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{seasonal}}" as="sb" hint-placeholder-count="2">
+<button type="button" class="btn" title="{{sb.hint}}" onClick="{{sb.run}}">{{sb.label}}</button>
+</sc-for>
+</div>
+<p class="hint">Flowers at their best in the wet monsoon (Hulhangu, May–Nov) or the dry one (Iruvai, Dec–Apr). Bloom times are approximate.</p>
+</div>
+<div class="sec">
+<p class="lbl">Arrange what you have</p>
+<div role="group" aria-label="Automatic arrangements" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{arrangers}}" as="a" hint-placeholder-count="5">
+<button type="button" class="btn" title="{{a.hint}}" onClick="{{a.run}}">{{a.label}}</button>
+</sc-for>
+<sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{undoArrange}}">Undo</button></sc-if>
+</div>
+<p class="hint">Greens go behind and the largest blooms to the middle. You can still move anything afterwards.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{tabFlowers}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<p class="lbl">In this bouquet</p>
+<p class="hint" style="margin: 0 0 4px">{{contentsSummary}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{contents}}" as="c" hint-placeholder-count="6">
+<li style="display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 22px; line-height: 1; min-width: 38px; color: var(--accent)">{{c.n}}×</span><span style="font-size: 14px; line-height: 1.35; color: var(--ink)">{{c.name}} <span style="color: var(--muted)">· {{c.sub}}</span></span></li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+<div class="sec">
+<p class="lbl">Add a flower</p>
+<ul class="trays">
+<sc-for list="{{trayF}}" as="t" hint-placeholder-count="12">
+<li><button type="button" class="tray" title="{{t.name}} · {{t.en}}" aria-label="Add {{t.name}}, {{t.en}}" onClick="{{t.add}}"><img src="{{t.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}"></button></li>
+</sc-for>
+</ul>
+</div>
+<div class="sec">
+<p class="lbl">Add leaves</p>
+<ul class="trays">
+<sc-for list="{{trayL}}" as="t" hint-placeholder-count="6">
+<li><button type="button" class="tray" title="{{t.name}} · {{t.en}}" aria-label="Add {{t.name}}, {{t.en}}" onClick="{{t.add}}"><img src="{{t.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}"></button></li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+<sc-if value="{{tabShare}}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<label for="bq-note" class="lbl">A note to go with it</label>
+<textarea id="bq-note" rows="3" placeholder="For someone on another island…" value="{{note}}" onChange="{{onNote}}" style="font-family: var(--disp); font-style: var(--dstyle); font-size: 20px; line-height: 1.3; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); resize: vertical"></textarea>
+</div>
+<div class="sec">
+<p class="lbl">Share this bouquet</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="btn primary" onClick="{{shareCopy}}">Copy link</button>
+</div>
+<sc-if value="{{shareOn}}" hint-placeholder-val="{{ false }}">
+<input type="text" readonly aria-label="Link to this bouquet" value="{{shareUrl}}" onFocus="{{selectAll}}" style="width: 100%; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0">
+</sc-if>
+<p class="hint">Whoever opens the link sees this bouquet, with your note, and can change it. Anyone with the link can open it.</p>
+</div>
+<div class="sec">
+<label for="bq-code" class="lbl">Got a link from someone?</label>
+<div style="display: flex; gap: 8px">
+<input id="bq-code" type="text" placeholder="Paste a bouquet link or code" value="{{codeIn}}" onChange="{{onCodeIn}}" style="flex: 1 1 auto; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0">
+<button type="button" class="btn" onClick="{{openCode}}">Open</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<div class="foot">
+<button type="button" class="btn primary" onClick="{{closeCard}}">Back to the garden</button>
+<button type="button" class="btn" onClick="{{reset}}">Start again</button>
+</div>
+</div>
+
+</div>
+</div>
+</sc-if>
+
+</main>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+var STAGE_W = 460;
+var K = 100 / 460;
+var VASE = { l: 120, t: 380, w: 220, h: 230 };
+var MOUTH_Y = 405;
+var MINX = 52, MAXX = 408, MINY = 56, MAXY = 330;
+var LEAF_MINY = 150, LEAF_MAXY = 352;
+var MAX_ITEMS = 40;
+var HEAD = 96;
+var REGROW_MS = 7000;
+var ASSET = { frond: 'assets/frond.svg', leaf: 'assets/leaf.svg' };
+
+var DISP_SERIF = "'Cormorant Garamond', Georgia, serif";
+var THEMES = {
+  tropical: {
+    label: 'Tropical', ground: '#0B2B27',
+    vignette: 'radial-gradient(circle at 50% 55%, transparent 58%, rgba(0,0,0,.30) 100%)',
+    garden: 'assets/garden-tropical.svg',
+    ink: '#EDEBDD', muted: '#B3C4BB', accent: '#F1D58E', onaccent: '#14201B',
+    panel: 'rgba(7, 28, 24, 0.80)', line: 'rgba(255,255,255,.12)', line2: 'rgba(255,255,255,.22)', hover: 'rgba(255,255,255,.05)',
+    card: '#0E2420', scrim: 'rgba(3, 14, 12, 0.84)',
+    stage: 'radial-gradient(ellipse at 50% 64%, rgba(120, 190, 150, 0.22), transparent 66%)',
+    disp: DISP_SERIF, title: DISP_SERIF, dstyle: 'italic', ttrack: '-0.01em', t1: '42px', t2: '48px',
+    fsh: 'rgba(0,0,0,.45)',
+    flowerFilter: 'saturate(1.1)', frondFilter: 'saturate(1.25) brightness(1.1)', frondOp: .7, leafFilter: 'none',
+    stemA: [78, 125, 70], stemB: [120, 166, 92], stemT: '#5FAE63', stemBot: '#2F6A3C',
+    vase: { back: 'assets/vase-back.svg', front: 'assets/vase-front.svg', full: 'assets/vase-full.svg' }
+  },
+  gothic: {
+    label: 'Gothic', ground: '#0A080C',
+    vignette: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,.66) 100%)',
+    garden: 'assets/garden-gothic.svg',
+    ink: '#E8DFE2', muted: '#A99BA4', accent: '#C9A863', onaccent: '#120C0E',
+    panel: 'rgba(14, 9, 14, 0.84)', line: 'rgba(201,168,99,.20)', line2: 'rgba(201,168,99,.38)', hover: 'rgba(201,168,99,.06)',
+    card: '#120D13', scrim: 'rgba(4, 2, 5, 0.9)',
+    stage: 'radial-gradient(ellipse at 50% 64%, rgba(150, 50, 80, 0.20), transparent 66%)',
+    disp: "'IM Fell English', Georgia, serif", title: "'UnifrakturMaguntia', 'IM Fell English', Georgia, serif", dstyle: 'italic', ttrack: '0', t1: '40px', t2: '44px',
+    fsh: 'rgba(0,0,0,.7)',
+    flowerFilter: 'saturate(.82) brightness(.9) contrast(1.1)', frondFilter: 'saturate(.35) brightness(.55) hue-rotate(110deg)', frondOp: .6, leafFilter: 'saturate(.5) brightness(.7)',
+    stemA: [36, 62, 50], stemB: [68, 94, 72], stemT: '#3F6B55', stemBot: '#1B3327',
+    vase: { back: 'assets/vase-back-gothic.svg', front: 'assets/vase-front-gothic.svg', full: 'assets/vase-full-gothic.svg' }
+  },
+  simple: {
+    label: 'Simple', ground: '#EBE6DA',
+    vignette: 'none',
+    garden: 'assets/garden-simple.svg',
+    ink: '#23221F', muted: '#6B675D', accent: '#8F4E32', onaccent: '#FBF8F1',
+    panel: 'rgba(250, 247, 240, 0.92)', line: 'rgba(0,0,0,.10)', line2: 'rgba(0,0,0,.24)', hover: 'rgba(0,0,0,.04)',
+    card: '#FAF7F0', scrim: 'rgba(235, 230, 218, 0.9)',
+    stage: 'radial-gradient(ellipse at 50% 64%, rgba(0, 0, 0, 0.05), transparent 66%)',
+    disp: "'Hanken Grotesk', system-ui, sans-serif", title: "'Hanken Grotesk', system-ui, sans-serif", dstyle: 'normal', ttrack: '-0.02em', t1: '30px', t2: '36px',
+    fsh: 'rgba(60,40,20,.30)',
+    flowerFilter: 'none', frondFilter: 'none', frondOp: 0, leafFilter: 'saturate(.85)',
+    stemA: [96, 128, 84], stemB: [132, 160, 108], stemT: '#7FA86F', stemBot: '#4F7A47',
+    vase: { back: 'assets/vase-back-simple.svg', front: 'assets/vase-front-simple.svg', full: 'assets/vase-full-simple.svg' }
+  },
+  botanical: {
+    label: 'Botanical', ground: '#E3EBE0',
+    vignette: 'radial-gradient(circle at 50% 50%, transparent 62%, rgba(40,70,50,.18) 100%)',
+    garden: 'assets/garden-botanical.svg',
+    ink: '#1F2E27', muted: '#566A5E', accent: '#2F6B4F', onaccent: '#F4F8F2',
+    panel: 'rgba(244, 248, 240, 0.90)', line: 'rgba(31,46,39,.14)', line2: 'rgba(31,46,39,.30)', hover: 'rgba(47,107,79,.07)',
+    card: '#F4F8F0', scrim: 'rgba(222, 234, 222, 0.90)',
+    stage: 'radial-gradient(ellipse at 50% 64%, rgba(255, 255, 255, 0.55), transparent 66%)',
+    disp: "'Cormorant Garamond', Georgia, serif", title: "'Cormorant Garamond', Georgia, serif", dstyle: 'italic', ttrack: '0.01em', t1: '44px', t2: '50px',
+    fsh: 'rgba(30,60,40,.28)',
+    flowerFilter: 'saturate(.9)', frondFilter: 'none', frondOp: 0, leafFilter: 'saturate(.9)',
+    stemA: [86, 132, 92], stemB: [128, 168, 118], stemT: '#6E9F6A', stemBot: '#3F6F4B',
+    vase: { back: 'assets/vase-back-botanical.svg', front: 'assets/vase-front-botanical.svg', full: 'assets/vase-full-botanical.svg' }
+  },
+  sunset: {
+    label: 'Sunset', ground: '#2B1230',
+    vignette: 'radial-gradient(circle at 50% 55%, transparent 52%, rgba(30,8,30,.45) 100%)',
+    garden: 'assets/garden-sunset.svg',
+    ink: '#FFF1DC', muted: '#E7C4A4', accent: '#FFC46B', onaccent: '#2B1230',
+    panel: 'rgba(43, 18, 48, 0.80)', line: 'rgba(255,214,160,.18)', line2: 'rgba(255,214,160,.36)', hover: 'rgba(255,214,160,.07)',
+    card: '#35173A', scrim: 'rgba(24, 8, 28, 0.86)',
+    stage: 'radial-gradient(ellipse at 50% 64%, rgba(255, 150, 90, 0.26), transparent 66%)',
+    disp: "'Cormorant Garamond', Georgia, serif", title: "'Cormorant Garamond', Georgia, serif", dstyle: 'italic', ttrack: '-0.005em', t1: '44px', t2: '50px',
+    fsh: 'rgba(30,5,30,.55)',
+    flowerFilter: 'saturate(1.15) sepia(.12)', frondFilter: 'saturate(1.2) sepia(.25) brightness(1.05)', frondOp: .55, leafFilter: 'sepia(.2) saturate(1.05)',
+    stemA: [96, 120, 56], stemB: [150, 160, 76], stemT: '#9BAA55', stemBot: '#566A30',
+    vase: { back: 'assets/vase-back-sunset.svg', front: 'assets/vase-front-sunset.svg', full: 'assets/vase-full-sunset.svg' }
+  }
+};
+var THEME_ORDER = ['tropical', 'gothic', 'simple', 'botanical', 'sunset'];
+var FILTERS = {
+  tropical: ['saimaa', 'bodu-gulchampa', 'kudhirathmaa', 'bokarumaa', 'kashikothan', 'viha-lagondi', 'dhiggaa', 'kaani', 'boaganvilla', 'halaveli', 'fusthulhaa', 'malikuruva', 'finifenmaa', 'badikulhi', 'asurumaa'],
+  gothic: ['saimaa', 'boaganvilla', 'nanreethimaa', 'raiykandholhu', 'ruvaa', 'viha-lagondi', 'kudhirathmaa', 'finifenmaa', 'bodu-veliveyo', 'kinbi', 'kaneeru', 'thaalhafilimaa'],
+  simple: ['bodu-gulchampa', 'magoo', 'boashi', 'uni', 'funa', 'kinbi', 'maakandholhu', 'kuredhi', 'raiykandholhu', 'ruvaa', 'irudheymaa', 'dhungethi'],
+  botanical: ['irudheymaa', 'karankaa', 'dhungethi', 'boashi', 'uni', 'malikuruva', 'nanreethimaa', 'thaalhafilimaa', 'bodu-gulchampa', 'maakandholhu', 'kinbi', 'finifenmaa', 'magoo'],
+  sunset: ['asurumaa', 'kaneeru', 'badikulhi', 'kaani', 'viha-lagondi', 'bokarumaa', 'saimaa', 'kashikothan', 'dhiggaa', 'halaveli', 'fusthulhaa', 'kudhirathmaa', 'boaganvilla']
+};
+
+var FLOWERS = [
+  { id: 'finifenmaa', name: 'Finifenmaa', en: 'Pink rose', sci: '', note: 'The national flower of the Maldives.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: '', size: 0.77, src: 'assets/finifenmaa.svg' },
+  { id: 'saimaa', name: 'Saimaa', en: 'Hibiscus', sci: 'Hibiscus rosa-sinensis', note: 'A bold red bloom by the gate.', tag: 'Grown in island gardens', cm: 12, dim: 'across', peak: '', size: 1.14, src: 'assets/saimaa.svg' },
+  { id: 'bodu-gulchampa', name: 'Bodu gulchampa', en: 'Frangipani', sci: 'Plumeria obtusa', note: 'White petals with a sunny heart.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: '', size: 0.61, src: 'assets/bodu-gulchampa.svg' },
+  { id: 'boaganvilla', name: 'Boaganvilla', en: 'Bougainvillea', sci: 'Bougainvillea spectabilis', note: 'Papery magenta along the walls.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: 'iruvai', size: 0.81, src: 'assets/boaganvilla.svg' },
+  { id: 'kudhirathmaa', name: 'Kudhirathmaa', en: 'Ixora', sci: 'Ixora coccinea', note: 'A dome of tiny red flowers.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: '', size: 1.08, src: 'assets/kudhirathmaa.svg' },
+  { id: 'malikuruva', name: 'Malikuruva', en: 'Periwinkle', sci: 'Catharanthus roseus', note: 'Pink, with a dark little eye.', tag: 'Grown in island gardens', cm: 3.5, dim: 'across', peak: '', size: 0.36, src: 'assets/malikuruva.svg' },
+  { id: 'nanreethimaa', name: 'Nanreethimaa', en: 'Butterfly pea', sci: 'Clitoria ternatea', note: 'The deepest blue on the island.', tag: 'Grown in island gardens', cm: 4.5, dim: 'across', peak: 'hulhangu', size: 0.54, src: 'assets/nanreethimaa.svg' },
+  { id: 'bokarumaa', name: 'Bokarumaa', en: 'Yellow trumpet flower', sci: 'Tecoma stans', note: 'Sunny trumpets in island gardens.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: 'iruvai', size: 0.57, src: 'assets/bokarumaa.svg' },
+  { id: 'raiykandholhu', name: 'Raiykandholhu', en: 'Boat lily', sci: 'Tradescantia spathacea', note: 'Small white flowers tucked in purple boats.', tag: 'Grown in island gardens', cm: 4, dim: 'across', peak: '', size: 0.44, src: 'assets/raiykandholhu.svg' },
+  { id: 'viha-lagondi', name: 'Viha lagondi', en: 'Flame lily', sci: 'Gloriosa superba', note: 'Fiery, and poisonous: the name means poisonous Adam’s apple.', tag: 'Grown in island gardens', cm: 10, dim: 'across', peak: 'hulhangu', size: 1.01, src: 'assets/viha-lagondi.svg' },
+  { id: 'kashikothan', name: 'Kashikothan', en: 'Lantana', sci: 'Lantana camara', note: 'Clusters that shift from gold to rose.', tag: 'Grows wild on the islands', cm: 3.5, dim: 'across', peak: '', size: 0.46, src: 'assets/kashikothan.svg' },
+  { id: 'dhiggaa', name: 'Dhiggaa', en: 'Sea hibiscus', sci: 'Hibiscus tiliaceus', note: 'Yellow at first, deepening to orange as it ages.', tag: 'Grows wild on the islands', cm: 7, dim: 'across', peak: '', size: 0.67, src: 'assets/dhiggaa.svg' },
+  { id: 'magoo', name: 'Magoo', en: 'Beach naupaka', sci: 'Scaevola taccada', note: 'The half-flower that lines the beaches.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.27, src: 'assets/magoo.svg' },
+  { id: 'boashi', name: 'Boashi', en: 'Beach heliotrope', sci: 'Tournefortia argentea', note: 'Tiny white blooms in soft curls.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/boashi.svg' },
+  { id: 'kaani', name: 'Kaani', en: 'Beach cordia', sci: 'Cordia subcordata', note: 'Bright orange trumpets by the shore.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.43, src: 'assets/kaani.svg' },
+  { id: 'uni', name: 'Uni', en: 'Beach gardenia', sci: 'Guettarda speciosa', note: 'Opens white and fragrant at night.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.58, src: 'assets/uni.svg' },
+  { id: 'funa', name: 'Funa', en: 'Alexandrian laurel', sci: 'Calophyllum inophyllum', note: 'White petals around a burst of gold.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.35, src: 'assets/funa.svg' },
+  { id: 'kinbi', name: 'Kinbi', en: 'Sea poison tree', sci: 'Barringtonia asiatica', note: 'Pompom blooms that open at night.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: '', size: 1.11, src: 'assets/kinbi.svg' },
+  { id: 'bodu-veliveyo', name: 'Bodu veliveyo', en: 'Beach morning glory', sci: 'Ipomoea pes-caprae', note: 'Creeps across the sand toward the sea.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.52, src: 'assets/bodu-veliveyo.svg' },
+  { id: 'maakandholhu', name: 'Maakandholhu', en: 'Spider lily', sci: 'Crinum asiaticum', note: 'Long white petals like fine threads.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: 'hulhangu', size: 1.11, src: 'assets/maakandholhu.svg' },
+  { id: 'kuredhi', name: 'Kuredhi', en: 'Coastal ironwood', sci: 'Pemphis acidula', note: 'Tiny crinkled flowers on the shoreline.', tag: 'Grows wild on the islands', cm: 3, dim: 'across', peak: '', size: 0.53, src: 'assets/kuredhi.svg' },
+  { id: 'ruvaa', name: 'Ruvaa', en: 'Giant milkweed', sci: 'Calotropis gigantea', note: 'Lilac stars with a little white crown.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.46, src: 'assets/ruvaa.svg' },
+  { id: 'halaveli', name: 'Halaveli', en: 'Bay cedar', sci: 'Suriana maritima', note: 'Small yellow flowers by the shore.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.36, src: 'assets/halaveli.svg' },
+  { id: 'fusthulhaa', name: 'Fusthulhaa', en: 'Necklace pod', sci: 'Sophora tomentosa', note: 'Yellow pea flowers on a long stem.', tag: 'Grows wild on the islands', cm: 12, dim: 'long', peak: '', size: 1.24, src: 'assets/fusthulhaa.svg' },
+  { id: 'irudheymaa', name: 'Irudheymaa', en: 'Arabian jasmine', sci: 'Jasminum sambac', note: 'Layered white petals, sweet in the evening.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: '', size: 0.32, src: 'assets/irudheymaa.svg' },
+  { id: 'karankaa', name: 'Karankaa', en: 'Butterfly ginger lily', sci: 'Hedychium coronarium', note: 'A white, fragrant flower shaped like a butterfly.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: 'hulhangu', size: 1.12, src: 'assets/karankaa.svg' },
+  { id: 'asurumaa', name: 'Asurumaa', en: 'Four o’clock flower', sci: 'Mirabilis jalapa', note: 'Opens in the late afternoon.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: 'hulhangu', size: 0.32, src: 'assets/asurumaa.svg' },
+  { id: 'kaneeru', name: 'Kaneeru', en: 'Oleander', sci: 'Nerium oleander', note: 'Pink and pretty, but every part is poisonous.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: '', size: 0.51, src: 'assets/kaneeru.svg' },
+  { id: 'badikulhi', name: 'Badikulhi maa', en: 'Firecracker plant', sci: 'Russelia equisetiformis', note: 'Red tubes that spill from slender stems.', tag: 'Grown in island gardens', cm: 14, dim: 'long', peak: '', size: 1.57, src: 'assets/badikulhi.svg' },
+  { id: 'thaalhafilimaa', name: 'Thaalhafilimaa', en: 'Morning glory', sci: 'Ipomoea purpurea', note: 'A violet trumpet that opens with the sun.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: 'hulhangu', size: 0.59, src: 'assets/thaalhafilimaa.svg' },
+  { id: 'dhungethi', name: 'Dhungethi', en: 'Seaside clerodendrum', sci: 'Volkameria inermis', note: 'White flowers with long, curling violet stamens.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/dhungethi.svg' }
+];
+var FOLIAGE = [
+  { id: 'screwpine', name: 'Boa kashikeyo', en: 'Screwpine', sci: 'Pandanus tectorius', note: 'Long spiny leaves, woven into mats and baskets.', tag: 'Common along the shore', size: 2.2, gs: 2.9, leaf: true, src: 'assets/foliage-screwpine.svg' },
+  { id: 'coconut', name: 'Ruh', en: 'Coconut frond', sci: 'Cocos nucifera', note: 'Palm leaves, long used for thatch.', tag: 'On every island', size: 2.4, gs: 3.2, leaf: true, src: 'assets/foliage-coconut.svg' },
+  { id: 'fern', name: 'Sword fern', en: 'Fern', sci: 'Nephrolepis', note: 'A soft green frond to fill out the bouquet.', tag: '', size: 2.2, gs: 2.8, leaf: true, src: 'assets/foliage-fern.svg' },
+  { id: 'breadfruit', name: 'Banbukeyo', en: 'Breadfruit leaf', sci: 'Artocarpus altilis', note: 'Broad, lobed leaves from a tree of home gardens.', tag: 'Grown in island gardens', size: 2.1, gs: 2.7, leaf: true, src: 'assets/foliage-breadfruit.svg' },
+  { id: 'seahibiscus', name: 'Dhiggaa leaf', en: 'Sea hibiscus leaf', sci: 'Hibiscus tiliaceus', note: 'Heart-shaped leaves of the shoreline hibiscus.', tag: 'Grows wild on the islands', size: 1.9, gs: 2.5, leaf: true, src: 'assets/foliage-seahibiscus.svg' },
+  { id: 'coleus', name: 'Kokaagas', en: 'Coleus', sci: 'Coleus scutellarioides', note: 'Velvet wine-red leaves from the garden bed.', tag: 'Grown in island gardens', size: 2.0, gs: 2.6, leaf: true, src: 'assets/foliage-coleus.svg' }
+];
+var ALL = FLOWERS.concat(FOLIAGE);
+var BY_ID = {};
+ALL.forEach(function (t) { BY_ID[t.id] = t; });
+
+var PALETTES = [
+  { name: 'Blush and cream', look: 'botanical', focal: ['finifenmaa', 'kaneeru', 'bodu-gulchampa'], second: ['malikuruva', 'irudheymaa', 'karankaa'], filler: ['boashi', 'uni', 'kuredhi'], greens: ['fern', 'seahibiscus', 'coconut'] },
+  { name: 'Sunset coral', look: 'sunset', focal: ['saimaa', 'viha-lagondi', 'kaani'], second: ['dhiggaa', 'kudhirathmaa', 'bokarumaa'], filler: ['kashikothan', 'halaveli', 'badikulhi'], greens: ['coleus', 'breadfruit', 'fern'] },
+  { name: 'Moonlit white', look: 'gothic', focal: ['karankaa', 'bodu-gulchampa', 'maakandholhu', 'kinbi'], second: ['irudheymaa', 'funa', 'uni', 'magoo'], filler: ['boashi', 'kuredhi', 'dhungethi'], greens: ['fern', 'screwpine', 'seahibiscus'] },
+  { name: 'Lagoon violet', look: 'tropical', focal: ['thaalhafilimaa', 'ruvaa', 'nanreethimaa'], second: ['raiykandholhu', 'dhungethi', 'bodu-veliveyo'], filler: ['boashi', 'magoo', 'uni'], greens: ['fern', 'coconut', 'seahibiscus'] },
+  { name: 'Bougainvillea', look: 'sunset', focal: ['boaganvilla', 'asurumaa', 'saimaa'], second: ['kaneeru', 'finifenmaa', 'bodu-veliveyo'], filler: ['irudheymaa', 'kashikothan', 'malikuruva'], greens: ['coleus', 'breadfruit', 'fern'] },
+  { name: 'Golden hour', look: 'sunset', focal: ['dhiggaa', 'bokarumaa', 'viha-lagondi'], second: ['kaani', 'fusthulhaa', 'halaveli'], filler: ['kashikothan', 'funa', 'badikulhi'], greens: ['coconut', 'screwpine', 'breadfruit'] },
+  { name: 'Island garden', look: 'tropical', focal: ['saimaa', 'bodu-gulchampa', 'kinbi'], second: ['nanreethimaa', 'bokarumaa', 'boaganvilla', 'malikuruva'], filler: ['kudhirathmaa', 'boashi', 'uni'], greens: ['coconut', 'fern', 'screwpine', 'breadfruit'] },
+  { name: 'Paper white', look: 'simple', focal: ['bodu-gulchampa', 'karankaa', 'maakandholhu'], second: ['irudheymaa', 'magoo'], filler: ['boashi', 'kuredhi'], greens: ['fern', 'seahibiscus'], sparse: true }
+];
+var SHAPES = [['round', 'round posy'], ['fan', 'open fan'], ['crescent', 'crescent'], ['loose', 'loose gathering'], ['tall', 'tall spire']];
+
+var SEASONS = {
+  hulhangu: { label: 'Hulhangu', months: 'May–Nov', sub: 'wet monsoon' },
+  iruvai: { label: 'Iruvai', months: 'Dec–Apr', sub: 'dry monsoon' }
+};
+function inSeason(t, key) { return key === 'all' || !t.peak || t.peak === key; }
+function gsz(t) { return Math.max(t.size * 1.3, 0.38); }
+function sizeText(t) {
+  if (t.leaf) return 'Drawn smaller than life, so it fits the vase.';
+  return 'About ' + t.cm + ' cm ' + (t.dim === 'long' ? 'long' : 'across') + '.';
+}
+function peakText(t) {
+  if (t.leaf) return '';
+  return t.peak ? 'Blooms most in ' + SEASONS[t.peak].label + ' (' + SEASONS[t.peak].months + '), and on and off the rest of the year.' : 'Blooms on and off all year.';
+}
+
+var SHARE_URL = (typeof location !== 'undefined') ? location.href.split('#')[0] : '';
+var SHARE_IDS = ['finifenmaa', 'saimaa', 'bodu-gulchampa', 'boaganvilla', 'kudhirathmaa', 'malikuruva', 'nanreethimaa', 'bokarumaa', 'raiykandholhu', 'viha-lagondi', 'kashikothan', 'dhiggaa', 'magoo', 'boashi', 'kaani', 'uni', 'funa', 'kinbi', 'bodu-veliveyo', 'maakandholhu', 'kuredhi', 'ruvaa', 'halaveli', 'fusthulhaa', 'irudheymaa', 'karankaa', 'asurumaa', 'kaneeru', 'badikulhi', 'thaalhafilimaa', 'dhungethi', 'screwpine', 'coconut', 'fern', 'breadfruit', 'seahibiscus', 'coleus'];
+
+function b64enc(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64dec(str) {
+  var t = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (t.length % 4) t += '=';
+  return decodeURIComponent(escape(atob(t)));
+}
+function encodeBouquet(items, look, note) {
+  var rows = items.map(function (it) {
+    var ix = SHARE_IDS.indexOf(it.tid);
+    return ix.toString(36) + ',' + Math.round(it.x) + ',' + Math.round(it.y) + ',' + Math.round(it.rot) + ',' + Math.round(it.sc * 100);
+  });
+  return b64enc('1|' + look + '|' + rows.join(';') + '|' + encodeURIComponent(note || ''));
+}
+function decodeBouquet(raw) {
+  var code = String(raw || '').trim();
+  var m = code.match(/[#&?]b=([A-Za-z0-9_-]+)/);
+  if (m) code = m[1];
+  var txt = b64dec(code);
+  var parts = txt.split('|');
+  if (parts[0] !== '1' || parts.length < 4) return null;
+  var rows = parts[2] ? parts[2].split(';') : [];
+  var out = [];
+  for (var i = 0; i < rows.length && out.length < MAX_ITEMS; i++) {
+    var f = rows[i].split(',');
+    var tid = SHARE_IDS[parseInt(f[0], 36)];
+    if (!tid || !BY_ID[tid]) continue;
+    var leaf = !!BY_ID[tid].leaf;
+    var p = lim(leaf, +f[1] || 230, +f[2] || 230);
+    out.push({ tid: tid, leaf: leaf, x: p.x, y: p.y, rot: +f[3] || 0, sc: clamp((+f[4] || 100) / 100, 0.5, 2.2) });
+  }
+  if (!out.length) return null;
+  return { look: THEMES[parts[1]] ? parts[1] : 'tropical', items: out, note: decodeURIComponent(parts[3] || '') };
+}
+function describeItems(items) {
+  var names = [], seen = {};
+  items.forEach(function (it) { if (!it.leaf && !seen[it.tid]) { seen[it.tid] = 1; names.push(BY_ID[it.tid].name); } });
+  if (!names.length) return '';
+  return names.slice(0, 3).join(', ') + (names.length > 3 ? ' and ' + (names.length - 3) + ' more' : '');
+}
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function r3(v) { return Math.round(v * 1000) / 1000; }
+function rng(seed) {
+  var s = Math.floor(Math.abs(seed)) % 2147483646; if (s <= 0) s += 12345;
+  return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+}
+function lim(leaf, x, y) {
+  return { x: clamp(x, MINX, MAXX), y: leaf ? clamp(y, LEAF_MINY, LEAF_MAXY) : clamp(y, MINY, MAXY) };
+}
+
+// ---------- the garden ----------
+function pathC(y) { return 50 + 4.5 * Math.sin(1.15 * Math.PI * (96 - y) / 56); }
+function pathH(y) { return 1.2 + Math.max(0, y - 36) / 64 * 10.5; }
+function rowScale(y) { return 0.58 + (y - 40) / 55 * 0.62; }
+
+function buildGarden(style, seed, season) {
+  season = season || 'all';
+  var r = rng(1357 + seed * 7919 + (style === 'all' ? 0 : style.charCodeAt(0) * 31) + (season === 'all' ? 0 : season.charCodeAt(0) * 17));
+  var fl = FLOWERS.filter(function (t) { return (style === 'all' || FILTERS[style].indexOf(t.id) >= 0) && inSeason(t, season); });
+  var list = [], i, j;
+  var copies = (style === 'all' && season === 'all') ? 2 : Math.max(3, Math.ceil(40 / fl.length));
+  fl.forEach(function (t) { for (i = 0; i < copies; i++) list.push(t); });
+  if (style === 'all' && season === 'all') { for (i = 0; i < fl.length; i += 2) list.push(fl[(i + seed) % fl.length]); }
+  for (j = list.length - 1; j > 0; j--) { var q = Math.floor(r() * (j + 1)); var tmp = list[j]; list[j] = list[q]; list[q] = tmp; }
+  var leaves = [];
+  FOLIAGE.forEach(function (t) { leaves.push(t); leaves.push(t); });
+  var placed = [], plantsF = [], plantsL = [], k = 0;
+
+  function spot(isLeaf, size) {
+    var relax = 1, tries = 0, x, y, ok, p, dx, dy, sep, need;
+    while (true) {
+      tries++;
+      if (tries % 28 === 0) relax *= 0.88;
+      y = isLeaf ? 41 + r() * 21 : 43 + 52 * Math.pow(r(), 0.85);
+      x = 3 + 94 * r();
+      if (Math.abs(x - pathC(y)) < pathH(y) + 3.4) continue;
+      ok = true;
+      for (p = 0; p < placed.length; p++) {
+        dx = x - placed[p].x; dy = (y - placed[p].y) * 0.625;
+        sep = Math.sqrt(dx * dx + dy * dy);
+        need = (isLeaf || placed[p].leaf ? 0.30 : 0.42) * (size + placed[p].s) * 5.4 * relax;
+        if (sep < need) { ok = false; break; }
+      }
+      if (ok || tries > 400) return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+    }
+  }
+
+  leaves.forEach(function (t) {
+    var rs0 = rowScale(51);
+    var w = t.gs * rs0 * (0.92 + r() * 0.2);
+    var sp = spot(true, w);
+    var rs = rowScale(sp.y);
+    w = t.gs * rs * (0.92 + r() * 0.2);
+    placed.push({ x: sp.x, y: sp.y, s: w, leaf: true });
+    plantsL.push({ key: 'g' + (k++), type: t, x: sp.x, y: sp.y, w: r3(w), ml: r3(-w / 2), mt: r3(-w * 0.94), delay: Math.round(-r() * 60) / 10, z: Math.round(sp.y * 10) });
+  });
+  list.forEach(function (t) {
+    var sp0 = spot(false, gsz(t) * 0.9);
+    var rs = rowScale(sp0.y);
+    var s = gsz(t) * rs * (0.92 + r() * 0.16);
+    var sh = (1.0 + 0.6 * r()) * rs + 0.3;
+    placed.push({ x: sp0.x, y: sp0.y, s: s, leaf: false });
+    plantsF.push({
+      key: 'g' + (k++), type: t, x: sp0.x, y: sp0.y, w: r3(s), h: r3(s / 2 + sh), ml: r3(-s / 2), mt: r3(-(s / 2 + sh)), hr: r3(s / 2),
+      l1: r3(s / 2 + sh * 0.5), l2: r3(s / 2 + sh * 0.78), lw: r3(0.42 + 0.34 * rs),
+      rot: Math.round((r() - 0.5) * 50), delay: Math.round(-r() * 60) / 10, z: Math.round(sp0.y * 10)
+    });
+  });
+  return { F: plantsF, L: plantsL };
+}
+
+function buildFronds() {
+  var r = rng(4242), out = [];
+  [[2, 99], [98, 99], [-1, 66], [101, 62]].forEach(function (p, i) {
+    out.push({ key: 'f' + i, src: ASSET.frond, x: p[0], y: p[1], w: Math.round(420 + r() * 140), rot: Math.round(r() * 360), flip: r() > 0.5 ? 1 : -1 });
+  });
+  return out;
+}
+
+// ---------- arranging ----------
+function headD(it) { var t = BY_ID[it.tid]; return HEAD * t.size * it.sc; }
+
+function greenSlots(m, kind) {
+  var out = [], base = { round: [70, 52, 18, 10], tall: [46, 34, 10, 8], fan: [90, 60, 30, 14], crescent: [70, 52, 18, 10], loose: [76, 50, 22, 10] }[kind] || [70, 52, 18, 10];
+  for (var j = 0; j < m; j++) {
+    var side = (j % 2) ? 1 : -1, tier = Math.floor(j / 2);
+    if (m % 2 === 1 && j === m - 1) { out.push({ x: 230, y: 268, rot: 0 }); continue; }
+    out.push({ x: 230 + side * (base[0] + tier * base[1]), y: 328 - tier * 10, rot: side * (base[2] + tier * base[3]) });
+  }
+  return out;
+}
+
+function flowerSlots(kind, n, S, rnd) {
+  var slots = [], i, a, k;
+  if (kind === 'round') {
+    var C = { x: 230, y: 232 }; slots.push({ x: C.x, y: C.y, rot: 0 });
+    for (k = 1; slots.length < n && k < 8; k++) {
+      var rk = k * S * 0.9, cnt = Math.max(3, Math.floor((230 / 180 * Math.PI) * rk / S));
+      for (i = 0; i < cnt && slots.length < n; i++) {
+        a = (-115 + (230 * (i + 0.5)) / cnt) * Math.PI / 180;
+        slots.push({ x: C.x + Math.sin(a) * rk * 0.82, y: C.y - Math.cos(a) * rk * 0.8, rot: a * 180 / Math.PI * 0.3 });
+      }
+    }
+  } else if (kind === 'fan') {
+    var P = { x: 230, y: 430 };
+    for (k = 0; slots.length < n && k < 8; k++) {
+      var R = 150 + k * S * 0.92, cnt2 = Math.max(3, Math.floor((2.0) * R / S));
+      for (i = 0; i < cnt2; i++) {
+        a = (-60 + (120 * (i + 0.5)) / cnt2) * Math.PI / 180;
+        slots.push({ x: P.x + Math.sin(a) * R, y: P.y - Math.cos(a) * R, rot: a * 180 / Math.PI * 0.5 });
+      }
+    }
+    slots.sort(function (p, q) { return Math.hypot(p.x - 230, p.y - 220) - Math.hypot(q.x - 230, q.y - 220); });
+  } else if (kind === 'tall') {
+    var cols = Math.max(1, Math.ceil(n / 7)), rows = Math.ceil(n / cols);
+    var step = Math.min(S * 0.72, 250 / Math.max(1, rows));
+    for (i = 0; i < n; i++) {
+      var rw = Math.floor(i / cols), cl = i % cols;
+      slots.push({ x: 230 + (cl - (cols - 1) / 2) * S * 0.66 + ((rw % 2) ? 1 : -1) * S * 0.14, y: 70 + rw * step, rot: ((i % 2) ? 1 : -1) * 6 });
+    }
+    slots.sort(function (p, q) { return q.y - p.y; });
+  } else if (kind === 'crescent') {
+    var A = { x: 92, y: 306 }, Cc = { x: 120, y: 40 }, B = { x: 372, y: 130 };
+    for (i = 0; i < n; i++) {
+      var t = n === 1 ? 0.5 : 0.07 + 0.86 * (i / (n - 1)), u = 1 - t;
+      var px = u * u * A.x + 2 * u * t * Cc.x + t * t * B.x, py = u * u * A.y + 2 * u * t * Cc.y + t * t * B.y;
+      var tx = 2 * u * (Cc.x - A.x) + 2 * t * (B.x - Cc.x), ty = 2 * u * (Cc.y - A.y) + 2 * t * (B.y - Cc.y);
+      var ln = Math.hypot(tx, ty) || 1, off = ((i % 2) ? 1 : -1) * S * 0.28;
+      slots.push({ x: px + (-ty / ln) * off + 30, y: py + (tx / ln) * off + 40, rot: Math.atan2(tx, -ty) * 180 / Math.PI * 0.4, t: t });
+    }
+    slots.sort(function (p, q) { return Math.abs(p.t - 0.5) - Math.abs(q.t - 0.5); });
+  } else {
+    var tries = 0;
+    while (slots.length < n && tries < 1500) {
+      tries++;
+      var ang = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
+      var x = 230 + Math.cos(ang) * rr * 165, y = 215 + Math.sin(ang) * rr * 125, ok = true;
+      for (k = 0; k < slots.length; k++) { if (Math.hypot(slots[k].x - x, slots[k].y - y) < S * (tries > 700 ? 0.55 : 0.85)) { ok = false; break; } }
+      if (ok) slots.push({ x: x, y: y, rot: (rnd() - 0.5) * 70 });
+    }
+    slots.sort(function (p, q) { return Math.hypot(p.x - 230, p.y - 215) - Math.hypot(q.x - 230, q.y - 215); });
+  }
+  return slots.slice(0, n);
+}
+
+class Component extends DCLogic {
+  S() { return this.state || {}; }
+
+  lookKey() { var s = this.S().style || 'all'; return s === 'all' ? (this.S().look || 'tropical') : s; }
+
+  world() {
+    var st = this.S();
+    var key = (st.style || 'all') + '|' + (st.seed || 0) + '|' + (st.season || 'all');
+    if (!this._g || this._gk !== key) { this._g = buildGarden(st.style || 'all', st.seed || 0, st.season || 'all'); this._gk = key; }
+    if (!this._fr) this._fr = buildFronds();
+    return this._g;
+  }
+
+  componentWillUnmount() {
+    if (this._timer) clearTimeout(this._timer);
+    var ts = this._regrow || [];
+    for (var i = 0; i < ts.length; i++) clearTimeout(ts[i]);
+  }
+
+  toast(title, sub, tag) {
+    var flip = !this.S().flip;
+    this.setState({ toastOn: true, toastTitle: title, toastSub: sub, toastTag: tag || '', flip: flip });
+    if (this._timer) clearTimeout(this._timer);
+    var self = this;
+    this._timer = setTimeout(function () { self.setState({ toastOn: false }); }, 2800);
+  }
+
+  clearRegrow() {
+    var ts = this._regrow || [];
+    for (var i = 0; i < ts.length; i++) clearTimeout(ts[i]);
+    this._regrow = [];
+  }
+
+  setStyle(key, shuffle) {
+    this.clearRegrow();
+    var label = key === 'all' ? 'All flowers' : THEMES[key].label;
+    this.setState({
+      style: key, look: null, picked: {}, seed: shuffle ? (this.S().seed || 0) + 1 : (this.S().seed || 0),
+      status: shuffle ? 'Random chose ' + label + ' and replanted the garden.' : label + ' garden.'
+    });
+  }
+
+  setSeason(key) {
+    this.clearRegrow();
+    var label = key === 'all' ? 'all year' : SEASONS[key].label + ' (' + SEASONS[key].months + ')';
+    this.setState({ season: key, picked: {}, status: 'Showing flowers for ' + label + '.' });
+  }
+
+  addItem(tid, from, over) {
+    var st = this.S();
+    var items = (st.items || []).slice();
+    if (items.length >= MAX_ITEMS) {
+      this.toast('The vase is full', 'Take a stem out to make room.', '');
+      return 0;
+    }
+    var ty = BY_ID[tid];
+    var id = st.nextId || 1;
+    var z = (st.zTop || 0) + 1;
+    var it = { id: id, tid: tid, from: from || null, sc: 1, z: z, leaf: !!ty.leaf };
+    if (ty.leaf) {
+      var nLeaf = items.filter(function (i) { return i.leaf; }).length;
+      var gs = greenSlots(nLeaf + 1, 'round')[nLeaf];
+      it.x = gs.x; it.y = gs.y; it.rot = gs.rot;
+    } else {
+      var nF = items.filter(function (i) { return !i.leaf; }).length;
+      var pos = slotFor(nF, id);
+      it.x = pos.x; it.y = pos.y; it.rot = pos.rot;
+    }
+    if (over) { for (var k in over) { it[k] = over[k]; } }
+    items.push(it);
+    this.setState({ items: items, nextId: id + 1, zTop: z, selId: id });
+    return id;
+  }
+
+  pick(m) {
+    var st = this.S();
+    var picked = st.picked || {};
+    if (picked[m.key]) return;
+    var id = this.addItem(m.type.id, m.key);
+    if (!id) return;
+    var np = {}; for (var k in picked) { np[k] = picked[k]; } np[m.key] = true;
+    var t = m.type, count = (st.items || []).length + 1;
+    this.setState({ picked: np, status: t.name + ', ' + t.en + ', added. ' + count + ' in your bouquet. It will grow back.' });
+    this.toast(t.name, t.en + (t.sci ? ' · ' + t.sci : ''), t.tag);
+    var self = this;
+    var gk = this._gk;
+    if (!this._regrow) this._regrow = [];
+    this._regrow.push(setTimeout(function () {
+      if (self._gk !== gk) return;
+      var cur = self.S().picked || {};
+      var nx = {}; for (var q in cur) { if (q !== m.key) nx[q] = cur[q]; }
+      self.setState({ picked: nx });
+    }, REGROW_MS));
+  }
+
+  patch(id, fn) {
+    var items = (this.S().items || []).map(function (i) {
+      if (i.id !== id) return i;
+      var o = {}, ch = fn(i), k;
+      for (k in i) { o[k] = i[k]; }
+      for (k in ch) { o[k] = ch[k]; }
+      return o;
+    });
+    this.setState({ items: items });
+  }
+
+  find(id) {
+    var items = this.S().items || [];
+    for (var i = 0; i < items.length; i++) { if (items[i].id === id) return items[i]; }
+    return null;
+  }
+
+  removeItem(id) {
+    var st = this.S();
+    var it = this.find(id);
+    var items = (st.items || []).filter(function (i) { return i.id !== id; });
+    this.setState({
+      items: items,
+      selId: st.selId === id ? 0 : st.selId,
+      status: (it ? BY_ID[it.tid].name : 'Stem') + ' removed. ' + items.length + ' left in your bouquet.'
+    });
+  }
+
+  layoutItems(items, kind, seedState, zBase0) {
+    var fl = items.filter(function (i) { return !i.leaf; });
+    var gr = items.filter(function (i) { return i.leaf; });
+    fl.sort(function (a, b) { return headD(b) - headD(a); });
+    var avg = fl.length ? fl.reduce(function (s, i) { return s + headD(i); }, 0) / fl.length : 90;
+    var S = clamp(avg * 0.8, 52, 92);
+    var rnd = rng(seedState * 977);
+    var slots = flowerSlots(kind, fl.length, S, rnd);
+    var gslots = greenSlots(gr.length, kind);
+    var zBase = zBase0, byId = {}, n = fl.length;
+    fl.forEach(function (it, i) {
+      var sl = slots[i] || { x: 230, y: 230, rot: 0 };
+      var p = lim(false, sl.x, sl.y);
+      byId[it.id] = { x: p.x, y: p.y, rot: Math.round(sl.rot), z: zBase + (n - i) };
+    });
+    gr.forEach(function (it, j) {
+      var sl = gslots[j];
+      var p = lim(true, sl.x, sl.y);
+      byId[it.id] = { x: p.x, y: p.y, rot: Math.round(sl.rot), z: zBase + j };
+    });
+    return items.map(function (it) {
+      var o = {}, k; for (k in it) { o[k] = it[k]; } var c = byId[it.id]; for (k in c) { o[k] = c[k]; } return o;
+    });
+  }
+
+  arrange(kind, label) {
+    var st = this.S();
+    var items = st.items || [];
+    if (!items.length) { this.toast('Nothing to arrange yet', 'Pick a few flowers first.', ''); return; }
+    var seedState = (st.arrSeed || 1) + 1;
+    var zBase = (st.zTop || 0) + 1;
+    var next = this.layoutItems(items, kind, seedState, zBase);
+    this.setState({ items: next, prevItems: items, zTop: zBase + items.length + 2, selId: 0, arrSeed: seedState, status: label + ' arrangement applied.' });
+  }
+
+  shuffleBouquet(openAfter) {
+    var st = this.S();
+    var season = st.season || 'all';
+    var seedState = Math.floor(Math.random() * 900000000) + 1;
+    var rnd = rng(seedState);
+    function shuf(a) { a = a.slice(); for (var j = a.length - 1; j > 0; j--) { var q = Math.floor(rnd() * (j + 1)); var tmp = a[j]; a[j] = a[q]; a[q] = tmp; } return a; }
+    var cands = PALETTES.filter(function (p) { return p.name !== st.lastPalette; });
+    var pal = cands[Math.floor(rnd() * cands.length)];
+    function tier(ids) { return ids.map(function (i) { return BY_ID[i]; }).filter(function (t) { return t && inSeason(t, season); }); }
+    var focal = tier(pal.focal), second = tier(pal.second), filler = tier(pal.filler);
+    var allT = focal.concat(second, filler);
+    if (!focal.length) focal = allT.slice(0, 2);
+    if (!second.length) second = allT.slice(0, 2);
+    if (!filler.length) filler = second.slice();
+    focal = shuf(focal).slice(0, pal.sparse ? 1 : 2);
+    second = shuf(second).slice(0, pal.sparse ? 2 : 3);
+    filler = shuf(filler).slice(0, pal.sparse ? 1 : 3);
+    var shape = SHAPES[Math.floor(rnd() * SHAPES.length)];
+    if (pal.sparse) shape = rnd() < 0.5 ? SHAPES[3] : SHAPES[2];
+    var id = st.nextId || 1, z = (st.zTop || 0) + 1, items = [], total = 0;
+    function put(t, n, leaf) {
+      for (var c = 0; c < n && (leaf || total < 26); c++) {
+        items.push({ id: id++, tid: t.id, from: null, sc: leaf ? 1 : Math.round((0.94 + rnd() * 0.16) * 100) / 100, z: z, leaf: !!leaf, x: 230, y: 230, rot: 0 });
+        if (!leaf) total++;
+      }
+    }
+    var k = pal.sparse ? 0.6 : 1;
+    focal.forEach(function (t) { put(t, Math.max(1, Math.round((t.cm >= 8 ? 2 : 3) * k)), false); });
+    second.forEach(function (t) { put(t, Math.max(1, Math.round((t.cm >= 5 ? 2 : 3) * k)), false); });
+    filler.forEach(function (t) { put(t, Math.max(2, Math.round((t.cm <= 3.5 ? 4 : 3) * k)), false); });
+    shuf(pal.greens).slice(0, pal.sparse ? 2 : 3 + Math.floor(rnd() * 2)).forEach(function (g) { put(BY_ID[g], 1, true); });
+    var next = this.layoutItems(items, shape[0], seedState, z);
+    var look = (st.style || 'all') === 'all' ? pal.look : st.look;
+    var nm = pal.name + ' · ' + shape[1];
+    this.setState({
+      items: next, prevItems: st.items && st.items.length ? st.items : null, nextId: id, zTop: z + items.length + 2, selId: 0,
+      arrSeed: seedState, lastPalette: pal.name, shuffleName: nm, look: look, open: !!openAfter || !!st.open,
+      status: 'Shuffled: ' + nm + '. With ' + describeItems(items) + '.'
+    });
+    this.toast(pal.name, describeItems(items), '');
+  }
+
+  loadCode(raw, fromLink) {
+    var data = null;
+    try { data = decodeBouquet(raw); } catch (err) { data = null; }
+    if (!data) { if (!fromLink) this.toast('That did not open', 'Check the link or code and try again.', ''); return false; }
+    var st = this.S();
+    var id = 1, z = 1;
+    var items = data.items.map(function (d) { return { id: id++, tid: d.tid, from: null, sc: d.sc, z: z++, leaf: d.leaf, x: d.x, y: d.y, rot: d.rot }; });
+    this.setState({
+      items: items, prevItems: st.items && st.items.length ? st.items : null, nextId: id, zTop: z + 2, selId: 0, note: data.note,
+      style: 'all', look: data.look, open: true, codeIn: '', shuffleName: 'A bouquet shared with you',
+      status: 'Opened a shared bouquet with ' + items.length + ' stems.'
+    });
+    this.toast('A shared bouquet', describeItems(items) || 'Opened.', '');
+    return true;
+  }
+
+  loadFromLocation() {
+    try {
+      var h = (typeof location !== 'undefined' && location.hash) ? location.hash : '';
+      if (h.indexOf('b=') >= 0) this.loadCode(h, true);
+    } catch (err) { }
+  }
+
+  shareCopy() {
+    var st = this.S();
+    var items = st.items || [];
+    if (!items.length) { this.toast('Nothing to share yet', 'Make a bouquet first.', ''); return; }
+    var url = SHARE_URL + '#b=' + encodeBouquet(items, this.lookKey(), st.note);
+    this.setState({ shareOn: true });
+    var self = this;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { self.toast('Link copied', 'Paste it into a message to share this bouquet.', ''); }, function () { self.toast('Copy the link below', 'Select it and copy.', ''); });
+        return;
+      }
+    } catch (err) { }
+    this.toast('Copy the link below', 'Select it and copy.', '');
+  }
+
+  seasonBouquet(key) {
+    var st = this.S();
+    var seedState = (st.arrSeed || 1) + 1;
+    var rnd = rng(seedState * 613 + (key === 'iruvai' ? 7 : 3));
+    var pool = FLOWERS.filter(function (t) { return inSeason(t, key); });
+    var peak = pool.filter(function (t) { return t.peak === key; });
+    var rest = pool.filter(function (t) { return t.peak !== key; });
+    var j, q, tmp;
+    for (j = rest.length - 1; j > 0; j--) { q = Math.floor(rnd() * (j + 1)); tmp = rest[j]; rest[j] = rest[q]; rest[q] = tmp; }
+    var types = peak.concat(rest).slice(0, 12);
+    var greens = FOLIAGE.slice();
+    for (j = greens.length - 1; j > 0; j--) { q = Math.floor(rnd() * (j + 1)); tmp = greens[j]; greens[j] = greens[q]; greens[q] = tmp; }
+    greens = greens.slice(0, 4);
+    var id = st.nextId || 1, z = (st.zTop || 0) + 1, items = [];
+    types.forEach(function (t) {
+      var copies = t.cm <= 4 ? 3 : (t.cm <= 6 ? 2 : 1);
+      for (var c = 0; c < copies; c++) items.push({ id: id++, tid: t.id, from: null, sc: 1, z: z, leaf: false, x: 230, y: 230, rot: 0 });
+    });
+    greens.forEach(function (t) { items.push({ id: id++, tid: t.id, from: null, sc: 1, z: z, leaf: true, x: 230, y: 300, rot: 0 }); });
+    var next = this.layoutItems(items, 'round', seedState, z);
+    var label = SEASONS[key].label;
+    this.setState({
+      items: next, prevItems: st.items && st.items.length ? st.items : null, nextId: id, zTop: z + items.length + 2, selId: 0, arrSeed: seedState,
+      status: 'A ' + label + ' bouquet, gathered from what blooms in the ' + SEASONS[key].sub + '.'
+    });
+    this.toast(label + ' bouquet', describeItems(items), '');
+  }
+
+  beginDrag(id, e) {
+    var el = e.currentTarget;
+    var stage = (el && el.closest) ? el.closest('[data-stage]') : null;
+    var it = this.find(id);
+    if (!stage || !it) return;
+    var rect = stage.getBoundingClientRect();
+    var z = (this.S().zTop || 0) + 1;
+    this._drag = { id: id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ix: it.x, iy: it.y, leaf: !!it.leaf, scale: (rect.width / STAGE_W) || 1, moved: false };
+    try { el.setPointerCapture(e.pointerId); } catch (err) { }
+    var items = (this.S().items || []).map(function (i) {
+      if (i.id !== id) return i;
+      var o = {}; for (var k in i) { o[k] = i[k]; } o.z = z; return o;
+    });
+    this.setState({ items: items, zTop: z, selId: id });
+  }
+
+  moveDrag(id, e) {
+    var d = this._drag;
+    if (!d || d.id !== id) return;
+    if (d.pid !== undefined && e.pointerId !== undefined && d.pid !== e.pointerId) return;
+    var dx = (e.clientX - d.sx) / d.scale, dy = (e.clientY - d.sy) / d.scale;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+    d.moved = true;
+    var p = lim(d.leaf, d.ix + dx, d.iy + dy);
+    this.patch(id, function () { return { x: p.x, y: p.y }; });
+  }
+
+  endDrag(id, e) {
+    var d = this._drag;
+    this._drag = null;
+    try { if (e && e.currentTarget && d) { e.currentTarget.releasePointerCapture(e.pointerId); } } catch (err) { }
+    this.setState({ dragTick: (this.S().dragTick || 0) + 1 });
+  }
+
+  onBloomKey(id, e) {
+    var k = e.key;
+    var step = e.shiftKey ? 18 : 6;
+    if (k === 'Delete' || k === 'Backspace') {
+      if (e.preventDefault) e.preventDefault();
+      this.removeItem(id);
+      return;
+    }
+    var dx = 0, dy = 0;
+    if (k === 'ArrowLeft') dx = -step;
+    else if (k === 'ArrowRight') dx = step;
+    else if (k === 'ArrowUp') dy = -step;
+    else if (k === 'ArrowDown') dy = step;
+    else return;
+    if (e.preventDefault) e.preventDefault();
+    this.patch(id, function (i) { var p = lim(i.leaf, i.x + dx, i.y + dy); return { x: p.x, y: p.y }; });
+  }
+
+  renderVals() {
+    if (!this._shareChecked) { this._shareChecked = true; var me = this; setTimeout(function () { me.loadFromLocation(); }, 0); }
+    var self = this;
+    var st = this.S();
+    var styleKey = st.style || 'all';
+    var T = THEMES[this.lookKey()];
+    var items = st.items || [];
+    var selId = st.selId || 0;
+    var garden = this.world();
+    var picked = st.picked || {};
+
+    function plant(m, isLeaf) {
+      var isPicked = !!picked[m.key];
+      var o = {
+        x: m.x, y: m.y, w: m.w, ml: m.ml, mt: m.mt, z: m.z, delay: m.delay,
+        src: m.type.src, name: m.type.name, en: m.type.en,
+        picked: isPicked, cls: isPicked ? 'picked' : '',
+        pick: function () { self.pick(m); }
+      };
+      if (!isLeaf) { o.h = m.h; o.hr = m.hr; o.l1 = m.l1; o.l2 = m.l2; o.lw = m.lw; o.rot = m.rot; o.leaf = ASSET.leaf; }
+      return o;
+    }
+    var plantsF = garden.F.map(function (m) { return plant(m, false); });
+    var plantsL = garden.L.map(function (m) { return plant(m, true); });
+
+    var blooms = [], segs = [], leaves = [];
+    items.forEach(function (it) {
+      var ty = BY_ID[it.tid];
+      var D = HEAD * ty.size * it.sc;
+      var isL = !!ty.leaf;
+      var zs = isL ? it.z * 2 : 100000 + it.z * 2;
+      var zb = zs + 1;
+      var hx = it.x, hy = it.y;
+      var ax = 230 + clamp((hx - 230) * 0.2, -30, 30), ay = MOUTH_Y;
+      var cx = ax + (hx - ax) * 0.2, cy = ay - (ay - hy) * 0.62;
+      var len = Math.sqrt((hx - ax) * (hx - ax) + (hy - ay) * (hy - ay));
+      var n = Math.max(8, Math.round(len / 20));
+      var pts = [];
+      for (var k = 0; k <= n; k++) {
+        var t = k / n, u = 1 - t;
+        pts.push({ x: u * u * ax + 2 * u * t * cx + t * t * hx, y: u * u * ay + 2 * u * t * cy + t * t * hy });
+      }
+      for (var s = 0; s < n; s++) {
+        var p0 = pts[s], p1 = pts[s + 1];
+        var dx = p1.x - p0.x, dy = p1.y - p0.y;
+        var th = 3.4 - 1.2 * (s / n);
+        var mix = s / n;
+        var col = 'rgb(' + Math.round(T.stemA[0] + (T.stemB[0] - T.stemA[0]) * mix) + ',' + Math.round(T.stemA[1] + (T.stemB[1] - T.stemA[1]) * mix) + ',' + Math.round(T.stemA[2] + (T.stemB[2] - T.stemA[2]) * mix) + ')';
+        segs.push({
+          x: r3(p0.x * K), y: r3(p0.y * K), w: r3((Math.sqrt(dx * dx + dy * dy) + 0.9) * K),
+          h: r3(th * K), mt: r3(-th * K / 2), a: r3(Math.atan2(dy, dx) * 180 / Math.PI), c: col, z: zs
+        });
+      }
+      var tang = Math.atan2(hx - cx, cy - hy) * 180 / Math.PI;
+      if (!isL) {
+        var li = Math.round(n * 0.42);
+        var a0 = pts[Math.max(0, li - 1)], a1 = pts[Math.min(n, li + 1)];
+        var phi = Math.atan2(a1.x - a0.x, -(a1.y - a0.y)) * 180 / Math.PI;
+        var side = (it.id % 2) ? 1 : -1;
+        var lw = 24 * (0.8 + Math.min(it.sc, 1.3) * 0.25);
+        leaves.push({ src: ASSET.leaf, x: r3(pts[li].x * K), y: r3(pts[li].y * K), w: r3(lw * K), h: r3(lw * 1.67 * K), a: r3(phi + side * 52), z: zs });
+      }
+      blooms.push({
+        x: r3(hx * K), y: r3(hy * K), d: r3(D * K),
+        ml: r3(-D * K / 2), mt: r3(isL ? -D * K * 0.94 : -D * K / 2), oy: isL ? 94 : 50,
+        rot: Math.round(isL ? it.rot + tang * 0.5 : it.rot), z: zb,
+        cls: it.id === selId ? 'sel' : '', src: ty.src,
+        label: ty.name + ', ' + ty.en + '. Drag to move, arrow keys to nudge, Delete to remove.',
+        down: function (e) { self.beginDrag(it.id, e); },
+        move: function (e) { self.moveDrag(it.id, e); },
+        up: function (e) { self.endDrag(it.id, e); },
+        key: function (e) { self.onBloomKey(it.id, e); },
+        click: function (e) { if (e && e.stopPropagation) e.stopPropagation(); }
+      });
+    });
+
+    var n = items.length;
+    var kinds = {}, kc = 0;
+    items.forEach(function (i) { if (!kinds[i.tid]) { kinds[i.tid] = 1; kc++; } });
+
+    var groups = {}, order = [];
+    items.forEach(function (i) { if (!groups[i.tid]) { groups[i.tid] = { t: BY_ID[i.tid], n: 0 }; order.push(i.tid); } groups[i.tid].n++; });
+    var gl = order.map(function (k) { return groups[k]; });
+    gl.sort(function (a, b) { return (a.t.leaf ? 1 : 0) - (b.t.leaf ? 1 : 0) || b.n - a.n || b.t.size - a.t.size; });
+    var contents = gl.map(function (g) {
+      var t = g.t;
+      return { n: g.n, name: t.name, sub: t.en + (t.leaf ? ' (greenery)' : ' · about ' + t.cm + ' cm') };
+    });
+    var fk = gl.filter(function (g) { return !g.t.leaf; }).length, lk = gl.length - fk;
+    var contentsSummary = n === 0 ? '' : (fk + (fk === 1 ? ' kind of flower' : ' kinds of flower') + (lk ? ' and ' + lk + (lk === 1 ? ' green' : ' greens') : '') + '.');
+    var shareUrl = st.shareOn && n ? (SHARE_URL + '#b=' + encodeBouquet(items, this.lookKey(), st.note)) : '';
+
+    var sel = selId ? this.find(selId) : null;
+    var selTy = sel ? BY_ID[sel.tid] : null;
+
+    function trayOf(list) {
+      return list.map(function (t) {
+        return { src: t.src, name: t.name, en: t.en + (t.leaf ? '' : ' · about ' + t.cm + ' cm'), add: function () { var id = self.addItem(t.id, null); if (id) self.setState({ status: t.name + ' added.' }); } };
+      });
+    }
+    var chipDefs = [['all', 'All'], ['tropical', 'Tropical'], ['gothic', 'Gothic'], ['simple', 'Simple'], ['botanical', 'Botanical'], ['sunset', 'Sunset']];
+    var themes = chipDefs.map(function (c) {
+      return { label: c[1], on: c[0] === styleKey, cls: c[0] === styleKey ? 'on' : '', pick: function () { self.setStyle(c[0], false); } };
+    });
+
+    var seasonKey = st.season || 'all';
+    var seasonDefs = [['all', 'All year'], ['hulhangu', 'Hulhangu · May–Nov'], ['iruvai', 'Iruvai · Dec–Apr']];
+    var seasons = seasonDefs.map(function (c) {
+      return { label: c[1], on: c[0] === seasonKey, cls: c[0] === seasonKey ? 'on' : '', pick: function () { self.setSeason(c[0]); } };
+    });
+    var seasonal = ['hulhangu', 'iruvai'].map(function (k) {
+      return { label: SEASONS[k].label + ' bouquet', hint: SEASONS[k].sub + ', ' + SEASONS[k].months, run: function () { self.seasonBouquet(k); } };
+    });
+
+    var arrDefs = [
+      ['round', 'Round', 'A classic domed posy'],
+      ['tall', 'Tall', 'A slim vertical spire'],
+      ['fan', 'Fan', 'Wide and open'],
+      ['crescent', 'Crescent', 'A sweeping curve to one side'],
+      ['loose', 'Loose', 'A natural, garden-gathered look']
+    ];
+
+    return {
+      T: T,
+      themes: themes,
+      seasons: seasons,
+      tabs: [['compose', 'Compose'], ['flowers', 'Flowers'], ['share', 'Share']].map(function (c) {
+        var on = (st.tab || 'compose') === c[0];
+        return { label: c[1], on: on, cls: on ? 'on' : '', pick: function () { self.setState({ tab: c[0] }); } };
+      }),
+      tabCompose: (st.tab || 'compose') === 'compose',
+      tabFlowers: st.tab === 'flowers',
+      tabShare: st.tab === 'share',
+      toastPos: st.open ? 'top: 16px' : 'bottom: 112px',
+      toastLeft: st.open ? 'max(140px, 31%)' : '50%',
+      dragOn: (self._drag && self._drag.moved) ? '1' : '0',
+      contents: contents,
+      contentsSummary: contentsSummary,
+      hasItems: n > 0,
+      shareCopy: function () { self.shareCopy(); },
+      shareOn: !!shareUrl,
+      shareUrl: shareUrl,
+      selectAll: function (e) { try { e.target.select(); } catch (err) { } },
+      codeIn: st.codeIn || '',
+      onCodeIn: function (e) { self.setState({ codeIn: e.target.value }); },
+      openCode: function () { self.loadCode(self.S().codeIn, false); },
+      shuffle: function () { self.shuffleBouquet(false); },
+      shuffleFromGarden: function () { self.shuffleBouquet(true); },
+      shuffleNote: st.shuffleName || 'A florist-style bouquet from a fresh colour palette each time.',
+      seasonal: seasonal,
+      fronds: this._fr,
+      plantsF: plantsF,
+      plantsL: plantsL,
+      blooms: blooms,
+      segs: segs,
+      leaves: leaves,
+      trayF: trayOf(FLOWERS),
+      trayL: trayOf(FOLIAGE),
+      arrangers: arrDefs.map(function (a) { return { label: a[1], hint: a[2], run: function () { self.arrange(a[0], a[1]); } }; }),
+      canUndo: !!st.prevItems,
+      undoArrange: function () { var p = self.S().prevItems; if (p) self.setState({ items: p, prevItems: null, selId: 0, status: 'Arrangement undone.' }); },
+      vase: { back: T.vase.back, front: T.vase.front, full: T.vase.full, l: r3(VASE.l * K), t: r3(VASE.t * K), w: r3(VASE.w * K), h: r3(VASE.h * K) },
+      shadow: { l: r3(112 * K), t: r3(588 * K), w: r3(236 * K), h: r3(26 * K) },
+      isEmpty: n === 0,
+      countText: n === 0 ? 'Nothing in the vase yet.' : (n + (n === 1 ? ' stem' : ' stems') + ' · ' + kc + (kc === 1 ? ' kind' : ' kinds')),
+      dockLabel: n === 0 ? 'Open your bouquet' : 'Open your bouquet, ' + n + (n === 1 ? ' stem' : ' stems'),
+      dockCount: n === 0 ? 'Empty' : (n + (n === 1 ? ' stem' : ' stems')),
+      hasSel: !!sel,
+      noSel: !sel,
+      selName: selTy ? selTy.name : '',
+      selSub: selTy ? (selTy.en + (selTy.sci ? ' · ' + selTy.sci : '')) : '',
+      selNote: selTy ? selTy.note : '',
+      selSize: selTy ? sizeText(selTy) : '',
+      selPeak: selTy ? peakText(selTy) : '',
+      turnLeft: function () { if (sel) self.patch(sel.id, function (i) { return { rot: (i.rot - 18) % 360 }; }); },
+      turnRight: function () { if (sel) self.patch(sel.id, function (i) { return { rot: (i.rot + 18) % 360 }; }); },
+      smaller: function () { if (sel) self.patch(sel.id, function (i) { return { sc: clamp(i.sc / 1.12, 0.5, 2.2) }; }); },
+      larger: function () { if (sel) self.patch(sel.id, function (i) { return { sc: clamp(i.sc * 1.12, 0.5, 2.2) }; }); },
+      duplicate: function () {
+        if (sel) { var p = lim(!!sel.leaf, sel.x + 26, sel.y + 14); self.addItem(sel.tid, null, { x: p.x, y: p.y, rot: sel.rot + 14, sc: sel.sc }); }
+      },
+      removeSel: function () { if (sel) self.removeItem(sel.id); },
+      deselect: function () { if (!self._drag) self.setState({ selId: 0 }); },
+      toastOn: !!st.toastOn,
+      toastCls: st.flip ? 'toastA' : 'toastB',
+      toastTitle: st.toastTitle || '',
+      toastSub: st.toastSub || '',
+      toastTag: st.toastTag || '',
+      toastHasTag: !!st.toastTag,
+      status: st.status || '',
+      open: !!st.open,
+      note: st.note || '',
+      onNote: function (e) { self.setState({ note: e.target.value }); },
+      onDialogKey: function (e) { if (e && e.key === 'Escape') self.setState({ open: false }); },
+      openCard: function () { self.setState({ open: true, toastOn: false }); },
+      closeCard: function () { self.setState({ open: false }); },
+      reset: function () { self.clearRegrow(); self.setState({ items: [], prevItems: null, picked: {}, selId: 0, note: '', status: 'Bouquet cleared. Every plant is back in the garden.' }); }
+    };
+  }
+}
+
+function slotFor(n, id) {
+  var ANGS = [0, 24, -24, 48, -48, 12, -12, 36, -36, 58, -58];
+  var k = n % ANGS.length;
+  var tier = Math.floor(n / ANGS.length) + ((k % 2) ? 1 : 0);
+  var rad = [110, 170, 230][tier % 3];
+  var a = ANGS[k] * Math.PI / 180;
+  return {
+    x: clamp(230 + Math.sin(a) * rad * 0.95, MINX, MAXX),
+    y: clamp(352 - Math.cos(a) * rad * 0.9, MINY, MAXY),
+    rot: ((id * 37) % 50) - 25
+  };
+}
+
+window.dcMount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
