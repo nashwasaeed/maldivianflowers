@@ -160,12 +160,6 @@ body{margin:0}
 <button type="button" class="chip {{th.cls}}" aria-pressed="{{th.on}}" onClick="{{th.pick}}">{{th.label}}</button>
 </sc-for>
 </div>
-<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; ">Season · optional</p>
-<div class="chips" role="group" aria-label="Season of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
-<sc-for list="{{seasons}}" as="se" hint-placeholder-count="3">
-<button type="button" class="chip {{se.cls}}" aria-pressed="{{se.on}}" onClick="{{se.pick}}">{{se.label}}</button>
-</sc-for>
-</div>
 </div>
 </div>
 
