@@ -511,17 +511,61 @@ function b64dec(str) {
   while (t.length % 4) t += '=';
   return decodeURIComponent(escape(atob(t)));
 }
+function bytesToB64(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64ToBytes(str) {
+  var t = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (t.length % 4) t += '=';
+  var s = atob(t), out = [];
+  for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i));
+  return out;
+}
+function utf8Bytes(str) {
+  var s = unescape(encodeURIComponent(str)), out = [];
+  for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i));
+  return out;
+}
+function utf8Text(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  try { return decodeURIComponent(escape(s)); } catch (err) { return s; }
+}
+/* v2 link format: [2][look][count] then 6 bytes per stem (kind, x/y/turn packed, size) then the note as UTF-8. */
 function encodeBouquet(items, look, note) {
-  var rows = items.map(function (it) {
-    var ix = SHARE_IDS.indexOf(it.tid);
-    return ix.toString(36) + ',' + Math.round(it.x) + ',' + Math.round(it.y) + ',' + Math.round(it.rot) + ',' + Math.round(it.sc * 100);
+  var li = THEME_ORDER.indexOf(look); if (li < 0) li = 0;
+  var list = items.filter(function (it) { return SHARE_IDS.indexOf(it.tid) >= 0; }).slice(0, MAX_ITEMS);
+  var out = [2, li, list.length];
+  list.forEach(function (it) {
+    var x = clamp(Math.round(it.x), 0, 511), y = clamp(Math.round(it.y), 0, 1023);
+    var r = ((Math.round(it.rot) % 360) + 360) % 360;
+    var sc = clamp(Math.round(it.sc * 100), 0, 255);
+    var packed = x * 524288 + y * 512 + r;  /* 9 + 10 + 9 bits */
+    out.push(SHARE_IDS.indexOf(it.tid), Math.floor(packed / 16777216) % 256, Math.floor(packed / 65536) % 256, Math.floor(packed / 256) % 256, packed % 256, sc);
   });
-  return b64enc('1|' + look + '|' + rows.join(';') + '|' + encodeURIComponent(note || ''));
+  return bytesToB64(out.concat(utf8Bytes(note || '')));
 }
 function decodeBouquet(raw) {
   var code = String(raw || '').trim();
   var m = code.match(/[#&?]b=([A-Za-z0-9_-]+)/);
   if (m) code = m[1];
+  var bytes = b64ToBytes(code);
+  if (bytes[0] === 2) {
+    var n = bytes[2], pos = 3, out2 = [];
+    for (var k = 0; k < n && out2.length < MAX_ITEMS; k++, pos += 6) {
+      var tid2 = SHARE_IDS[bytes[pos]];
+      if (!tid2 || !BY_ID[tid2]) continue;
+      var packed = bytes[pos + 1] * 16777216 + bytes[pos + 2] * 65536 + bytes[pos + 3] * 256 + bytes[pos + 4];
+      var r = packed % 512, y = Math.floor(packed / 512) % 1024, x = Math.floor(packed / 524288);
+      var leaf2 = !!BY_ID[tid2].leaf;
+      var p2 = lim(leaf2, x, y);
+      out2.push({ tid: tid2, leaf: leaf2, x: p2.x, y: p2.y, rot: r > 180 ? r - 360 : r, sc: clamp(bytes[pos + 5] / 100, 0.5, 2.2) });
+    }
+    if (!out2.length) return null;
+    return { look: THEME_ORDER[bytes[1]] || 'tropical', items: out2, note: utf8Text(bytes.slice(pos)) };
+  }
   var txt = b64dec(code);
   var parts = txt.split('|');
   if (parts[0] !== '1' || parts.length < 4) return null;
