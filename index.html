@@ -85,7 +85,24 @@ body{margin:0}
 .selbar{padding:6px 16px 14px;min-height:0}
 .paneR{border-left:0;border-top:1px solid var(--line);min-height:auto}
 .paneR .scroll{overflow:visible}
-.paneR .foot{position:sticky;bottom:0}
+.paneR .foot{position:sticky;bottom:0;padding:10px 16px 12px}
+.paneL > [data-stage]{width:min(100%,calc((100vh - 400px) * .742)) !important}
+.paneL{padding:10px 12px 0}
+.paneR .head{padding:8px 16px 4px}
+.paneR .head .lbl{display:none}
+.paneR .head .ttl{font-size:30px !important}
+.paneR .head p{margin-top:4px !important}
+.tabs{padding:0 10px}
+.paneR .scroll{padding:8px 16px 16px}
+.topbar{top:10px !important;left:10px !important;right:10px !important;gap:8px !important}
+.hdr{max-width:none !important;width:100%;box-sizing:border-box;padding:10px 14px !important}
+.hdr p:last-child{display:none}
+.hdr .ttl{font-size:30px !important;margin-top:2px !important}
+.ctl{width:100%;align-items:stretch !important;gap:4px !important}
+.ctl .lbl{align-self:flex-start;padding:3px 8px !important;font-size:10px}
+.chips{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:40px;padding:0 13px;font-size:11px}
 .tabs{position:sticky;top:0;background:var(--card);z-index:2}
 }
 @media (prefers-reduced-motion: reduce){.scrim,.card,.bl,.sg,.lf2{animation:none;transition:none}}
@@ -117,21 +134,21 @@ body{margin:0}
 </sc-for>
 </div>
 
-<div style="position: absolute; top: 24px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; pointer-events: none; z-index: 5000">
-<header style="max-width: 320px; padding: 18px 20px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(8px); pointer-events: auto">
+<div class="topbar" style="position: absolute; top: 24px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; pointer-events: none; z-index: 5000">
+<header class="hdr" style="max-width: 320px; padding: 18px 20px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(8px); pointer-events: auto">
 <p class="lbl">Flowers of the Maldives</p>
 <h1 class="ttl" style="margin: 6px 0 0; font-size: {{T.t1}}; line-height: 1.02">A Little Island</h1>
 <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted)">Wander the garden and pick what you like. Picked plants grow back.</p>
 </header>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto">
+<div class="ctl" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto">
 <p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Style · optional</p>
-<div role="group" aria-label="Style of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<div class="chips" role="group" aria-label="Style of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
 <sc-for list="{{themes}}" as="th" hint-placeholder-count="5">
 <button type="button" class="chip {{th.cls}}" aria-pressed="{{th.on}}" onClick="{{th.pick}}">{{th.label}}</button>
 </sc-for>
 </div>
 <p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Season · optional</p>
-<div role="group" aria-label="Season of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<div class="chips" role="group" aria-label="Season of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
 <sc-for list="{{seasons}}" as="se" hint-placeholder-count="3">
 <button type="button" class="chip {{se.cls}}" aria-pressed="{{se.on}}" onClick="{{se.pick}}">{{se.label}}</button>
 </sc-for>
@@ -304,19 +321,13 @@ Shuffle
 <div class="sec">
 <p class="lbl">Share this bouquet</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="btn primary" onClick="{{shareCopy}}">Copy link</button>
+<button type="button" class="btn primary" onClick="{{shareCopy}}">{{shareLabel}}</button>
+<button type="button" class="btn" onClick="{{savePicture}}">{{pictureLabel}}</button>
 </div>
 <sc-if value="{{shareOn}}" hint-placeholder-val="{{ false }}">
-<input type="text" readonly aria-label="Link to this bouquet" value="{{shareUrl}}" onFocus="{{selectAll}}" style="width: 100%; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0">
+<input type="text" readonly aria-label="Link to this bouquet" value="{{shareUrl}}" onFocus="{{selectAll}}" style="width: 100%; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0; margin-top: 10px">
 </sc-if>
-<p class="hint">Whoever opens the link sees this bouquet, with your note, and can change it. Anyone with the link can open it.</p>
-</div>
-<div class="sec">
-<label for="bq-code" class="lbl">Got a link from someone?</label>
-<div style="display: flex; gap: 8px">
-<input id="bq-code" type="text" placeholder="Paste a bouquet link or code" value="{{codeIn}}" onChange="{{onCodeIn}}" style="flex: 1 1 auto; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0">
-<button type="button" class="btn" onClick="{{openCode}}">Open</button>
-</div>
+<p class="hint">Send the link, or save a picture to post or message. Your note goes on both.</p>
 </div>
 </sc-if>
 
@@ -581,6 +592,147 @@ function decodeBouquet(raw) {
   }
   if (!out.length) return null;
   return { look: THEMES[parts[1]] ? parts[1] : 'tropical', items: out, note: decodeURIComponent(parts[3] || '') };
+}
+function shortenUrl(longUrl) {
+  var host = (typeof location !== 'undefined') ? location.hostname : '';
+  if (!host || host === 'localhost' || host === '127.0.0.1' || location.protocol === 'file:') return Promise.resolve(null);
+  var api = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(longUrl);
+  function timeout(ms) { return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); }); }
+  function viaFetch() {
+    return Promise.race([fetch(api).then(function (r) { return r.json(); }), timeout(6000)]).then(function (j) {
+      if (j && j.shorturl) return j.shorturl;
+      throw new Error('no short url');
+    });
+  }
+  function viaJsonp() {
+    return new Promise(function (res, rej) {
+      var cb = 'dcShort' + Date.now();
+      var s = document.createElement('script');
+      var tm = setTimeout(function () { cleanup(); rej(new Error('timeout')); }, 6000);
+      function cleanup() { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+      window[cb] = function (j) { cleanup(); if (j && j.shorturl) res(j.shorturl); else rej(new Error('no short url')); };
+      s.onerror = function () { cleanup(); rej(new Error('load')); };
+      s.src = api + '&callback=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+  return viaFetch().catch(viaJsonp).catch(function () { return null; });
+}
+function loadPic(src) {
+  return new Promise(function (res) {
+    var im = new Image();
+    im.onload = function () { res(im); };
+    im.onerror = function () { res(null); };
+    im.src = src;
+  });
+}
+function wrapLines(ctx, text, maxW) {
+  var words = String(text).split(/\s+/), lines = [], cur = '';
+  words.forEach(function (w) {
+    var test = cur ? cur + ' ' + w : w;
+    if (cur && ctx.measureText(test).width > maxW) { lines.push(cur); cur = w; } else { cur = test; }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawBouquetPicture(v) {
+  var T = v.T, S = 2, SW = 460 * S, SH = 620 * S, PAD = 44, W = SW + PAD * 2;
+  var urls = {};
+  [v.vase.back, v.vase.front].forEach(function (u) { urls[u] = 1; });
+  v.leaves.forEach(function (l) { urls[l.src] = 1; });
+  v.blooms.forEach(function (b) { urls[b.src] = 1; });
+  var keys = Object.keys(urls);
+  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () { }) : Promise.resolve();
+  return Promise.all(keys.map(loadPic).concat([fontsReady])).then(function (imgs) {
+    var map = {}; keys.forEach(function (k, i) { map[k] = imgs[i]; });
+    var cw = function (n) { return n * SW / 100; };
+    var disp = T.disp || "'Cormorant Garamond', Georgia, serif";
+    var body = "'Hanken Grotesk', system-ui, sans-serif";
+    var measure = document.createElement('canvas').getContext('2d');
+    /* text block */
+    var tx = PAD + 8, tw = W - PAD * 2 - 16;
+    var names = v.contents.map(function (c) { return c.name + (c.n > 1 ? ' ×' + c.n : ''); }).join('  ·  ');
+    measure.font = '30px ' + body;
+    var nameLines = wrapLines(measure, names, tw);
+    measure.font = 'italic 40px ' + disp;
+    var note = (v.note || '').trim();
+    var noteLines = note ? wrapLines(measure, note, tw) : [];
+    var textH = 70 + nameLines.length * 42 + (noteLines.length ? 30 + noteLines.length * 52 : 0) + 100;
+    var topCm = 100;
+    v.blooms.forEach(function (b) { topCm = Math.min(topCm, b.y + b.mt); });
+    v.leaves.forEach(function (l) { topCm = Math.min(topCm, l.y - l.h); });
+    var crop = Math.max(0, Math.round(topCm * SW / 100 - 70));
+    var SHc = SH - crop;
+    var H = PAD + SHc + 30 + textH;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    g.fillStyle = T.card; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(PAD, PAD - crop);
+    /* stage glow */
+    var rg = /rgba\(([^)]*)\)/.exec(T.stage || '');
+    if (rg) {
+      var grad = g.createRadialGradient(SW / 2, SH * 0.64, 0, SW / 2, SH * 0.64, SW * 0.66);
+      grad.addColorStop(0, 'rgba(' + rg[1] + ')'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grad; g.fillRect(0, 0, SW, SH);
+    }
+    /* floor shadow */
+    var sh = v.shadow;
+    g.save(); g.translate(cw(sh.l + sh.w / 2), cw(sh.t + sh.h / 2)); g.scale(cw(sh.w) / 2, cw(sh.h) / 2);
+    var sg = g.createRadialGradient(0, 0, 0, 0, 0, 1); sg.addColorStop(0, 'rgba(0,0,0,0.5)'); sg.addColorStop(0.7, 'rgba(0,0,0,0)');
+    g.fillStyle = sg; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill(); g.restore();
+    var vz = v.vase;
+    if (map[vz.back]) g.drawImage(map[vz.back], cw(vz.l), cw(vz.t), cw(vz.w), cw(vz.h));
+    /* stems, leaves, blooms in stacking order */
+    var parts = [];
+    v.segs.forEach(function (s, i) { parts.push({ k: 0, z: s.z, i: i, s: s }); });
+    v.leaves.forEach(function (l, i) { parts.push({ k: 1, z: l.z, i: i, l: l }); });
+    v.blooms.forEach(function (b, i) { parts.push({ k: 2, z: b.z, i: i, b: b }); });
+    parts.sort(function (a, b) { return a.z - b.z || a.k - b.k || a.i - b.i; });
+    var canFilter = 'filter' in g;
+    parts.forEach(function (p) {
+      g.save();
+      if (p.k === 0) {
+        var s = p.s;
+        g.translate(cw(s.x), cw(s.y)); g.rotate(s.a * Math.PI / 180);
+        g.strokeStyle = s.c; g.lineWidth = cw(s.h); g.lineCap = 'round';
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(cw(s.w), 0); g.stroke();
+      } else if (p.k === 1) {
+        var l = p.l, im = map[l.src];
+        if (im) {
+          if (canFilter && T.leafFilter && T.leafFilter !== 'none') g.filter = T.leafFilter;
+          g.translate(cw(l.x), cw(l.y)); g.rotate(l.a * Math.PI / 180);
+          g.drawImage(im, -cw(l.w) / 2, -cw(l.h), cw(l.w), cw(l.h));
+        }
+      } else {
+        var b = p.b, bi = map[b.src];
+        if (bi) {
+          if (canFilter && T.flowerFilter && T.flowerFilter !== 'none') g.filter = T.flowerFilter;
+          var d = cw(b.d);
+          g.translate(cw(b.x) + cw(b.ml) + d / 2, cw(b.y) + cw(b.mt) + d * b.oy / 100); g.rotate(b.rot * Math.PI / 180);
+          g.drawImage(bi, -d / 2, -d * b.oy / 100, d, d);
+        }
+      }
+      g.restore();
+    });
+    if (map[vz.front]) g.drawImage(map[vz.front], cw(vz.l), cw(vz.t), cw(vz.w), cw(vz.h));
+    g.restore();
+    /* caption */
+    var y = PAD + SHc + 30;
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = T.accent; g.font = 'italic 56px ' + disp;
+    g.fillText('A bouquet from the Maldives', tx, y + 52);
+    y += 70;
+    g.fillStyle = T.ink; g.font = '30px ' + body;
+    nameLines.forEach(function (ln) { y += 42; g.fillText(ln, tx, y); });
+    if (noteLines.length) {
+      y += 30;
+      g.fillStyle = T.accent; g.font = 'italic 40px ' + disp;
+      noteLines.forEach(function (ln) { y += 52; g.fillText(ln, tx, y); });
+    }
+    g.fillStyle = T.muted; g.font = '22px ' + body;
+    g.fillText('A LITTLE ISLAND · FLOWERS OF THE MALDIVES', tx, H - 40);
+    return new Promise(function (res, rej) { c.toBlob(function (bl) { if (bl) res(bl); else rej(new Error('blob')); }, 'image/png'); });
+  });
 }
 function describeItems(items) {
   var names = [], seen = {};
@@ -957,20 +1109,74 @@ class Component extends DCLogic {
     } catch (err) { }
   }
 
+  longLink() {
+    var st = this.S();
+    return SHARE_URL + '#b=' + encodeBouquet(st.items || [], this.lookKey(), st.note);
+  }
+
   shareCopy() {
     var st = this.S();
     var items = st.items || [];
     if (!items.length) { this.toast('Nothing to share yet', 'Make a bouquet first.', ''); return; }
-    var url = SHARE_URL + '#b=' + encodeBouquet(items, this.lookKey(), st.note);
-    this.setState({ shareOn: true });
     var self = this;
+    var long = this.longLink();
+    if (st.shortFor === long && st.shortUrl) { this.copyText(Promise.resolve(st.shortUrl), st.shortUrl); return; }
+    this.setState({ shareBusy: true });
+    var work = shortenUrl(long).then(function (short) {
+      var finalUrl = short || long;
+      self.setState({ shareBusy: false, shareOn: true, shortFor: long, shortUrl: finalUrl });
+      return finalUrl;
+    });
+    this.copyText(work);
+  }
+
+  copyText(promise) {
+    var self = this;
+    var done = function (url) { self.toast('Link copied', 'Paste it into a message to share this bouquet.', ''); return url; };
+    var manual = function () { self.toast('Copy the link below', 'Tap the link and copy it.', ''); };
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { self.toast('Link copied', 'Paste it into a message to share this bouquet.', ''); }, function () { self.toast('Copy the link below', 'Select it and copy.', ''); });
+      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard && navigator.clipboard.write) {
+        var blobP = promise.then(function (u) { return new Blob([u], { type: 'text/plain' }); });
+        navigator.clipboard.write([new ClipboardItem({ 'text/plain': blobP })]).then(function () { done(); }, function () { promise.then(function (u) { tryWrite(u); }); });
         return;
       }
     } catch (err) { }
-    this.toast('Copy the link below', 'Select it and copy.', '');
+    promise.then(function (u) { tryWrite(u); });
+    function tryWrite(u) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(function () { done(u); }, manual);
+          return;
+        }
+      } catch (err) { }
+      manual();
+    }
+  }
+
+  savePicture() {
+    var st = this.S();
+    var items = st.items || [];
+    var self = this;
+    if (!items.length) { this.toast('Nothing to save yet', 'Make a bouquet first.', ''); return; }
+    this.setState({ picBusy: true });
+    drawBouquetPicture(this.renderVals()).then(function (blob) {
+      self.setState({ picBusy: false });
+      var file = null;
+      try { file = new File([blob], 'my-maldivian-bouquet.png', { type: 'image/png' }); } catch (err) { }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], title: 'A bouquet from the Maldives' }).catch(function () { });
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'my-maldivian-bouquet.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      self.toast('Picture saved', 'Look in your downloads.', '');
+    }, function () {
+      self.setState({ picBusy: false });
+      self.toast('Could not make the picture', 'Please try again.', '');
+    });
   }
 
   seasonBouquet(key) {
@@ -1143,7 +1349,8 @@ class Component extends DCLogic {
     });
     var fk = gl.filter(function (g) { return !g.t.leaf; }).length, lk = gl.length - fk;
     var contentsSummary = n === 0 ? '' : (fk + (fk === 1 ? ' kind of flower' : ' kinds of flower') + (lk ? ' and ' + lk + (lk === 1 ? ' green' : ' greens') : '') + '.');
-    var shareUrl = st.shareOn && n ? (SHARE_URL + '#b=' + encodeBouquet(items, this.lookKey(), st.note)) : '';
+    var longL = n ? (SHARE_URL + '#b=' + encodeBouquet(items, this.lookKey(), st.note)) : '';
+    var shareUrl = (st.shareOn && n) ? ((st.shortFor === longL && st.shortUrl) ? st.shortUrl : longL) : '';
 
     var sel = selId ? this.find(selId) : null;
     var selTy = sel ? BY_ID[sel.tid] : null;
@@ -1192,7 +1399,10 @@ class Component extends DCLogic {
       contents: contents,
       contentsSummary: contentsSummary,
       hasItems: n > 0,
-      shareCopy: function () { self.shareCopy(); },
+      shareCopy: function () { if (!self.S().shareBusy) self.shareCopy(); },
+      savePicture: function () { if (!self.S().picBusy) self.savePicture(); },
+      shareLabel: st.shareBusy ? 'Making link…' : 'Copy link',
+      pictureLabel: st.picBusy ? 'Making picture…' : 'Save picture',
       shareOn: !!shareUrl,
       shareUrl: shareUrl,
       selectAll: function (e) { try { e.target.select(); } catch (err) { } },
