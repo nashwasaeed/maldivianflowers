@@ -260,16 +260,6 @@ Shuffle
 </button>
 <span class="disp" style="font-size: 22px; line-height: 1.1; color: var(--ink)">{{shuffleNote}}</span>
 </div>
-<p class="hint">One colour story each time: focal blooms, supporting flowers, fillers and greens. Undo brings your own back.</p>
-</div>
-<div class="sec">
-<p class="lbl">Seasonal bouquet</p>
-<div role="group" aria-label="Seasonal bouquets" style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{seasonal}}" as="sb" hint-placeholder-count="2">
-<button type="button" class="btn" title="{{sb.hint}}" onClick="{{sb.run}}">{{sb.label}}</button>
-</sc-for>
-</div>
-<p class="hint">Flowers at their best in the wet monsoon (Hulhangu, May–Nov) or the dry one (Iruvai, Dec–Apr). Bloom times are approximate.</p>
 </div>
 <div class="sec">
 <p class="lbl">Arrange what you have</p>
@@ -279,22 +269,10 @@ Shuffle
 </sc-for>
 <sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{undoArrange}}">Undo</button></sc-if>
 </div>
-<p class="hint">Greens go behind and the largest blooms to the middle. You can still move anything afterwards.</p>
 </div>
 </sc-if>
 
 <sc-if value="{{tabFlowers}}" hint-placeholder-val="{{ false }}">
-<sc-if value="{{hasItems}}" hint-placeholder-val="{{ false }}">
-<div class="sec">
-<p class="lbl">In this bouquet</p>
-<p class="hint" style="margin: 0 0 4px">{{contentsSummary}}</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{contents}}" as="c" hint-placeholder-count="6">
-<li style="display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 22px; line-height: 1; min-width: 38px; color: var(--accent)">{{c.n}}×</span><span style="font-size: 14px; line-height: 1.35; color: var(--ink)">{{c.name}} <span style="color: var(--muted)">· {{c.sub}}</span></span></li>
-</sc-for>
-</ul>
-</div>
-</sc-if>
 <div class="sec">
 <p class="lbl">Add a flower</p>
 <ul class="trays">
@@ -1385,7 +1363,7 @@ class Component extends DCLogic {
       T: T,
       themes: themes,
       seasons: seasons,
-      tabs: [['compose', 'Compose'], ['flowers', 'Flowers'], ['share', 'Share']].map(function (c) {
+      tabs: [['compose', 'Compose'], ['flowers', 'Add'], ['share', 'Share']].map(function (c) {
         var on = (st.tab || 'compose') === c[0];
         return { label: c[1], on: on, cls: on ? 'on' : '', pick: function () { self.setState({ tab: c[0] }); } };
       }),
