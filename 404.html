@@ -49,10 +49,11 @@ body{margin:0}
 .bl{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 5px var(--fsh))}
 .bl:active{cursor:grabbing}
 .bl.sel{outline:1.5px solid var(--accent);outline-offset:4px}
-.rmx{position:absolute;z-index:1000002;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)}
-.rmx:hover{background:var(--accent);color:var(--onaccent)}
-.rmx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (pointer:coarse){.rmx{width:40px;height:40px;margin:-20px 0 0 -20px}}
+.tbar{position:absolute;z-index:1000002;display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translate(-50%,-100%)}
+.tbar button{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tbar button:hover{background:var(--accent);color:var(--onaccent)}
+.tbar button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (pointer:coarse){.tbar button{width:42px;height:42px}}
 .lbl{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .disp{font-family:var(--disp);font-style:var(--dstyle);font-weight:500}
 .ttl{font-family:var(--title);font-style:var(--dstyle);font-weight:500;color:var(--accent);letter-spacing:var(--ttrack)}
@@ -92,7 +93,10 @@ body{margin:0}
 .selbar{padding:6px 16px 14px;min-height:0}
 .paneR{border-left:0;border-top:1px solid var(--line);min-height:auto}
 .paneR .scroll{overflow:visible}
-.paneR .foot{position:sticky;bottom:0;padding:10px 16px 12px}
+.paneR .foot{position:sticky;bottom:0;padding:10px 16px 12px;gap:8px}
+.paneR .foot .btn{min-height:40px;padding:0 12px;font-size:12px}
+.toastA,.toastB{left:50% !important;min-width:0 !important;width:max-content;max-width:88vw !important;padding:9px 16px 10px !important}
+.toastA .ttl,.toastB .ttl{font-size:20px !important}
 .paneL > [data-stage]{width:min(100%,calc((100vh - 400px) * .742)) !important}
 .paneL{padding:10px 12px 0}
 .paneR .head{padding:8px 16px 4px}
@@ -210,7 +214,12 @@ Shuffle a bouquet
 </sc-for>
 
 <sc-if value="{{hasBadge}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="rmx" aria-label="Remove this flower from the bouquet" title="Remove" onPointerDown="{{badgeDown}}" onClick="{{badgeClick}}" style="left: {{badge.x}}cqw; top: {{badge.y}}cqw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div class="tbar" role="toolbar" aria-label="Selected flower" onPointerDown="{{tbDown}}" onClick="{{tbDown}}" style="left: {{badge.x}}cqw; top: {{badge.y}}cqw">
+<button type="button" aria-label="Smaller" title="Smaller" onClick="{{tbSmaller}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button type="button" aria-label="Larger" title="Larger" onClick="{{tbLarger}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+<button type="button" aria-label="Turn" title="Turn" onClick="{{tbTurn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"></path></svg></button>
+<button type="button" aria-label="Remove from bouquet" title="Remove" onClick="{{tbRemove}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
 </sc-if>
 <img src="{{vase.front}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none; z-index: 999999">
 
@@ -221,25 +230,7 @@ Shuffle a bouquet
 </div>
 
 <div class="selbar" aria-live="polite">
-<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
-<span class="disp" style="font-size: 26px; line-height: 1.05; color: var(--ink)">{{selName}}</span>
-<span style="font-size: 13px; color: var(--muted)">{{selSub}} · {{selSize}}</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<button type="button" class="btn sm" onClick="{{turnLeft}}">Turn left</button>
-<button type="button" class="btn sm" onClick="{{turnRight}}">Turn right</button>
-<button type="button" class="btn sm" onClick="{{smaller}}">Smaller</button>
-<button type="button" class="btn sm" onClick="{{larger}}">Larger</button>
-<button type="button" class="btn sm" onClick="{{duplicate}}">Copy</button>
-<button type="button" class="btn sm" onClick="{{removeSel}}">Remove</button>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center">Drag a stem to move it. Select one to turn, resize or remove it. Arrow keys nudge, Delete removes.</p>
-</sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center">Drag a flower to move it. Tap one to resize, turn or remove it.</p>
 </div>
 
 <div class="paneR">
@@ -254,37 +245,23 @@ Shuffle a bouquet
 </button>
 </div>
 
-<div class="tabs" role="tablist" aria-label="Bouquet sections">
-<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
-<button type="button" role="tab" class="tab {{tb.cls}}" aria-selected="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}</button>
-</sc-for>
-</div>
-
 <div class="scroll">
 
-<sc-if value="{{tabCompose}}" hint-placeholder-val="{{ true }}">
 <div class="sec">
-<p class="lbl">Curated for you</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<p class="lbl">Make a bouquet</p>
+<div role="group" aria-label="Shuffle and arrange" style="display: flex; flex-wrap: wrap; gap: 8px">
 <button type="button" class="btn primary" onClick="{{shuffle}}" style="display: inline-flex; align-items: center; gap: 8px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
 Shuffle
 </button>
-<span class="disp" style="font-size: 22px; line-height: 1.1; color: var(--ink)">{{shuffleNote}}</span>
-</div>
-</div>
-<div class="sec">
-<p class="lbl">Arrange what you have</p>
-<div role="group" aria-label="Automatic arrangements" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{arrangers}}" as="a" hint-placeholder-count="5">
 <button type="button" class="btn" title="{{a.hint}}" onClick="{{a.run}}">{{a.label}}</button>
 </sc-for>
 <sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{undoArrange}}">Undo</button></sc-if>
+<button type="button" class="btn" onClick="{{reset}}">Clear</button>
 </div>
 </div>
-</sc-if>
 
-<sc-if value="{{tabFlowers}}" hint-placeholder-val="{{ false }}">
 <div class="sec">
 <p class="lbl">Add a flower</p>
 <ul class="trays">
@@ -301,31 +278,21 @@ Shuffle
 </sc-for>
 </ul>
 </div>
-</sc-if>
 
-<sc-if value="{{tabShare}}" hint-placeholder-val="{{ false }}">
 <div class="sec">
-<label for="bq-note" class="lbl">A note to go with it</label>
-<textarea id="bq-note" rows="3" placeholder="For someone on another island…" value="{{note}}" onChange="{{onNote}}" style="font-family: var(--disp); font-style: var(--dstyle); font-size: 20px; line-height: 1.3; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); resize: vertical"></textarea>
-</div>
-<div class="sec">
-<p class="lbl">Share this bouquet</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="btn primary" onClick="{{shareCopy}}">{{shareLabel}}</button>
-<button type="button" class="btn" onClick="{{savePicture}}">{{pictureLabel}}</button>
-</div>
+<label for="bq-note" class="lbl">A note to go with it (optional)</label>
+<textarea id="bq-note" rows="2" placeholder="For someone on another island…" value="{{note}}" onChange="{{onNote}}" style="font-family: var(--disp); font-style: var(--dstyle); font-size: 20px; line-height: 1.3; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); resize: vertical"></textarea>
 <sc-if value="{{shareOn}}" hint-placeholder-val="{{ false }}">
-<input type="text" readonly aria-label="Link to this bouquet" value="{{shareUrl}}" onFocus="{{selectAll}}" style="width: 100%; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0; margin-top: 10px">
+<input type="text" readonly aria-label="Link to this bouquet" value="{{shareUrl}}" onFocus="{{selectAll}}" style="width: 100%; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 14px; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line2); background: var(--hover); color: var(--ink); min-height: 44px; box-sizing: border-box; min-width: 0; margin-top: 10px">
 </sc-if>
-<p class="hint">Send the link, or save a picture to post or message. Your note goes on both.</p>
 </div>
-</sc-if>
 
 </div>
 
 <div class="foot">
-<button type="button" class="btn primary" onClick="{{closeCard}}">Back to the garden</button>
-<button type="button" class="btn" onClick="{{reset}}">Start again</button>
+<button type="button" class="btn primary" onClick="{{shareCopy}}">{{shareLabel}}</button>
+<button type="button" class="btn" onClick="{{savePicture}}">{{pictureLabel}}</button>
+<button type="button" class="btn" onClick="{{closeCard}}">Back to the garden</button>
 </div>
 </div>
 
@@ -745,17 +712,17 @@ function utf8Text(bytes) {
   for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
   try { return decodeURIComponent(escape(s)); } catch (err) { return s; }
 }
-/* v2 link format: [2][look][count] then 6 bytes per stem (kind, x/y/turn packed, size) then the note as UTF-8. */
+/* v3 link format: [3][look][count], then 4 bytes per stem (kind 6 bits, x 8, y 8, turn 5, size 5), then the note as UTF-8. */
 function encodeBouquet(items, look, note) {
   var li = THEME_ORDER.indexOf(look); if (li < 0) li = 0;
   var list = items.filter(function (it) { return SHARE_IDS.indexOf(it.tid) >= 0; }).slice(0, MAX_ITEMS);
-  var out = [2, li, list.length];
+  var out = [3, li, list.length];
   list.forEach(function (it) {
-    var x = clamp(Math.round(it.x), 0, 511), y = clamp(Math.round(it.y), 0, 1023);
-    var r = ((Math.round(it.rot) % 360) + 360) % 360;
-    var sc = clamp(Math.round(it.sc * 100), 0, 255);
-    var packed = x * 524288 + y * 512 + r;  /* 9 + 10 + 9 bits */
-    out.push(SHARE_IDS.indexOf(it.tid), Math.floor(packed / 16777216) % 256, Math.floor(packed / 65536) % 256, Math.floor(packed / 256) % 256, packed % 256, sc);
+    var x = clamp(Math.round(it.x / 2), 0, 255), y = clamp(Math.round(it.y / 2), 0, 255);
+    var r = Math.round((((it.rot % 360) + 360) % 360) / 11.25) % 32;
+    var s = clamp(Math.round((it.sc - 0.5) / 1.7 * 31), 0, 31);
+    var v = (((SHARE_IDS.indexOf(it.tid) * 256 + x) * 256 + y) * 32 + r) * 32 + s;
+    out.push(Math.floor(v / 16777216) % 256, Math.floor(v / 65536) % 256, Math.floor(v / 256) % 256, v % 256);
   });
   return bytesToB64(out.concat(utf8Bytes(note || '')));
 }
@@ -764,6 +731,21 @@ function decodeBouquet(raw) {
   var m = code.match(/(?:[#&?]b=|\/b\/)([A-Za-z0-9_-]+)/);
   if (m) code = m[1];
   var bytes = b64ToBytes(code);
+  if (bytes[0] === 3) {
+    var n3 = bytes[2], pos3 = 3, out3 = [];
+    for (var k3 = 0; k3 < n3 && out3.length < MAX_ITEMS; k3++, pos3 += 4) {
+      var v3 = bytes[pos3] * 16777216 + bytes[pos3 + 1] * 65536 + bytes[pos3 + 2] * 256 + bytes[pos3 + 3];
+      var s3 = v3 % 32, r3q = Math.floor(v3 / 32) % 32, y3 = Math.floor(v3 / 1024) % 256, x3 = Math.floor(v3 / 262144) % 256, kd = Math.floor(v3 / 67108864);
+      var tid3 = SHARE_IDS[kd];
+      if (!tid3 || !BY_ID[tid3]) continue;
+      var leaf3 = !!BY_ID[tid3].leaf;
+      var p3 = lim(leaf3, x3 * 2, y3 * 2);
+      var rr = r3q * 11.25;
+      out3.push({ tid: tid3, leaf: leaf3, x: p3.x, y: p3.y, rot: rr > 180 ? rr - 360 : rr, sc: clamp(0.5 + s3 / 31 * 1.7, 0.5, 2.2) });
+    }
+    if (!out3.length) return null;
+    return { look: THEME_ORDER[bytes[1]] || 'tropical', items: out3, note: utf8Text(bytes.slice(pos3)) };
+  }
   if (bytes[0] === 2) {
     var n = bytes[2], pos = 3, out2 = [];
     for (var k = 0; k < n && out2.length < MAX_ITEMS; k++, pos += 6) {
@@ -1543,8 +1525,8 @@ class Component extends DCLogic {
         leaves.push({ src: ASSET.leaf, x: r3(pts[li].x * K), y: r3(pts[li].y * K), w: r3(lw * K), h: r3(lw * 1.67 * K), a: r3(phi + side * 52), z: zs });
       }
       if (it.id === selId) {
-        var bx = hx * K + (-D * K / 2) + D * K, by = hy * K + (isL ? -D * K * 0.94 : -D * K / 2);
-        selBadge = { x: r3(clamp(bx, 4, 96)), y: r3(clamp(by, 4, 96)) };
+        var topY = hy * K + (isL ? -D * K * 0.94 : -D * K / 2);
+        selBadge = { x: r3(clamp(hx * K, 22, 78)), y: r3(clamp(topY - 1.5, 11, 96)) };
       }
       blooms.push({
         x: r3(hx * K), y: r3(hy * K), d: r3(D * K),
@@ -1674,8 +1656,11 @@ class Component extends DCLogic {
       removeSel: function () { if (sel) self.removeItem(sel.id); },
       hasBadge: !!selBadge,
       badge: selBadge || { x: 0, y: 0 },
-      badgeClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.removeItem(sel.id); },
-      badgeDown: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
+      tbDown: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
+      tbRemove: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.removeItem(sel.id); },
+      tbTurn: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.patch(sel.id, function (i) { return { rot: (i.rot + 18) % 360 }; }); },
+      tbSmaller: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.patch(sel.id, function (i) { return { sc: clamp(i.sc / 1.12, 0.5, 2.2) }; }); },
+      tbLarger: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.patch(sel.id, function (i) { return { sc: clamp(i.sc * 1.12, 0.5, 2.2) }; }); },
       deselect: function () { if (!self._drag) self.setState({ selId: 0 }); },
       toastOn: !!st.toastOn,
       toastCls: st.flip ? 'toastA' : 'toastB',
