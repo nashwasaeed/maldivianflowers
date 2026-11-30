@@ -1,18 +1,31 @@
 # A Little Island — flowers of the Maldives
 
-Pick flowers from an island garden, arrange them in a vase, and share the bouquet as a link.
+Pick flowers from an island garden, arrange them in a vase, and share the bouquet as a link or a picture.
 Plain HTML, CSS and JavaScript. No build step, no account needed to view it.
 
-## Put it online with GitHub Pages (free)
+## Hosting (GitHub Pages)
 
-1. Create a **public** repository on GitHub (for example `little-island`).
-2. Upload everything in this folder: `index.html`, `dc-lite.js`, `.nojekyll`, `README.md` and the `assets` folder.
-3. In the repository, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-4. After a minute your site is live at `https://YOUR-USERNAME.github.io/little-island/`.
+Settings → Pages → Deploy from a branch → `main` / `(root)`.
+`404.html` is a copy of `index.html`. It makes links like `/b/abc…` open the bouquet, so keep both files.
 
-Bouquet share links (`…/#b=…`) work from that address, so anyone can open them.
+## Share links
 
-## Swapping in your own flower photos
+Links look like `https://YOUR-NAME.github.io/REPO/b/…`. By default the whole bouquet is inside the link,
+so it works with no server (but it is fairly long).
 
-Each flower is a file in `assets/` (for example `finifenmaa.svg`). Add a photo with a transparent background
-(PNG or WebP) to `assets/`, then change that flower's `src` entry in the script at the bottom of `index.html`.
+### Optional: really short links (`/b/k7x2p9qa`)
+
+1. Make a free project at https://supabase.com.
+2. In **SQL Editor**, run:
+
+```sql
+create table bouquets (id text primary key, code text not null, created_at timestamptz default now());
+alter table bouquets enable row level security;
+create policy "anyone can add" on bouquets for insert to anon with check (char_length(code) < 2000);
+create policy "anyone can read" on bouquets for select to anon using (true);
+```
+
+3. In **Project Settings → API**, copy the Project URL and the `anon` public key.
+4. Put them in `index.html` and `404.html`, in the line starting `var SHORT_DB = {"url": "", "key": ""};`.
+
+If the database is unreachable the site falls back to the long link, so sharing never breaks.
