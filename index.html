@@ -111,9 +111,8 @@ body{margin:0}
 .hdr .ttl{font-size:30px !important;margin-top:2px !important}
 .ctl{width:100%;align-items:stretch !important;gap:4px !important}
 .ctl .lbl{align-self:flex-start;padding:3px 8px !important;font-size:10px}
-.chips{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-height:40px;padding:0 13px;font-size:11px}
+.chips{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px !important}
+.chip{min-height:36px;padding:0 10px;font-size:10.5px;letter-spacing:.07em;text-align:center}
 .tabs{position:sticky;top:0;background:var(--card);z-index:2}
 }
 @media (prefers-reduced-motion: reduce){.scrim,.card,.bl,.sg path,.lf2{animation:none;transition:none}}
