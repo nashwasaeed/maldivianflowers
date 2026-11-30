@@ -12,9 +12,10 @@
 <style>
 body{margin:0}
 .frond{position:absolute;pointer-events:none;transition:opacity .5s ease}
-.pl{position:absolute;background:none;border:0;padding:0;margin:0;pointer-events:none;transform-origin:50% 100%;animation:sway 6.5s ease-in-out infinite;transition:opacity 1.4s ease}
+.pl{position:absolute;background:none;border:0;padding:0;margin:0;pointer-events:none;transform-origin:50% 100%;transition:opacity 1.4s ease}
+.pl.sw{animation:sway 6.5s ease-in-out infinite}
 .pl.lf{transform-origin:50% 94%}
-.pl .hd{position:absolute;left:0;top:0;width:100%;aspect-ratio:1/1;display:block;pointer-events:auto;cursor:pointer;border-radius:50%;transition:transform .45s ease,opacity .45s ease;filter:drop-shadow(0 5px 6px var(--fsh))}
+.pl .hd{position:absolute;left:0;top:0;width:100%;aspect-ratio:1/1;display:block;pointer-events:auto;cursor:pointer;border-radius:50%;transition:transform .45s ease,opacity .45s ease}
 .pl .hd img{display:block;width:100%;height:100%;pointer-events:none;transition:transform .25s ease}
 .pl:hover .hd img{transform:scale(1.08)}
 .pl .stm{position:absolute;left:50%;bottom:0;width:max(2px,calc(var(--u) * .07));margin-left:max(-1px,calc(var(--u) * -.035));background:linear-gradient(var(--stemT),var(--stemB));border-radius:2px;pointer-events:none}
@@ -38,7 +39,7 @@ body{margin:0}
 .btn:hover{background:var(--hover);border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
 .btn.primary:hover{filter:brightness(1.08)}
-.chip{font:500 12px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:99px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease;backdrop-filter:blur(8px)}
+.chip{font:500 12px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:99px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease;}
 .chip:hover{color:var(--ink);border-color:var(--accent)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 .tray{aspect-ratio:1/1;min-width:44px;width:100%;padding:5px;border:1px solid var(--line);background:var(--hover);border-radius:4px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
@@ -47,6 +48,10 @@ body{margin:0}
 .bl{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 5px var(--fsh))}
 .bl:active{cursor:grabbing}
 .bl.sel{outline:1.5px solid var(--accent);outline-offset:4px}
+.rmx{position:absolute;z-index:1000002;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.rmx:hover{background:var(--accent);color:var(--onaccent)}
+.rmx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (pointer:coarse){.rmx{width:40px;height:40px;margin:-20px 0 0 -20px}}
 .lbl{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .disp{font-family:var(--disp);font-style:var(--dstyle);font-weight:500}
 .ttl{font-family:var(--title);font-style:var(--dstyle);font-weight:500;color:var(--accent);letter-spacing:var(--ttrack)}
@@ -72,8 +77,9 @@ body{margin:0}
 .x2wrap{display:none}
 .btn.sm{min-height:36px;padding:0 12px;font-size:12px}
 .bl{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),width .3s ease,height .3s ease}
-.sg,.lf2{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),width .5s ease,height .5s ease}
-[data-drag="1"] .bl,[data-drag="1"] .sg,[data-drag="1"] .lf2{transition:none}
+.sg path{transition:d .5s cubic-bezier(.2,.8,.2,1)}
+.lf2{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),width .5s ease,height .5s ease}
+[data-drag="1"] .bl,[data-drag="1"] .sg path,[data-drag="1"] .lf2{transition:none}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:860px){
@@ -105,7 +111,7 @@ body{margin:0}
 .chip{flex:0 0 auto;min-height:40px;padding:0 13px;font-size:11px}
 .tabs{position:sticky;top:0;background:var(--card);z-index:2}
 }
-@media (prefers-reduced-motion: reduce){.scrim,.card,.bl,.sg,.lf2{animation:none;transition:none}}
+@media (prefers-reduced-motion: reduce){.scrim,.card,.bl,.sg path,.lf2{animation:none;transition:none}}
 @media (prefers-reduced-motion: reduce){.pl,.toastA,.toastB{animation:none}}
 </style>
 
@@ -125,6 +131,7 @@ body{margin:0}
 </sc-for>
 </div>
 
+<sc-if value="{{gardenOn}}" hint-placeholder-val="{{ true }}">
 <div role="region" aria-label="The garden" style="position: absolute; inset: 0">
 <sc-for list="{{plantsL}}" as="f" hint-placeholder-count="10">
 <button class="pl lf {{f.cls}}" type="button" aria-label="Pick {{f.name}}, {{f.en}}" disabled="{{f.picked}}" onClick="{{f.pick}}" style="left: {{f.x}}%; top: {{f.y}}%; width: calc(var(--u) * {{f.w}}); height: calc(var(--u) * {{f.w}}); margin-left: calc(var(--u) * {{f.ml}}); margin-top: calc(var(--u) * {{f.mt}}); z-index: {{f.z}}; animation-delay: {{f.delay}}s"><span class="hd"><img src="{{f.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}"></span></button>
@@ -133,21 +140,22 @@ body{margin:0}
 <button class="pl {{f.cls}}" type="button" aria-label="Pick {{f.name}}, {{f.en}}" disabled="{{f.picked}}" onClick="{{f.pick}}" style="left: {{f.x}}%; top: {{f.y}}%; width: calc(var(--u) * {{f.w}}); height: calc(var(--u) * {{f.h}}); margin-left: calc(var(--u) * {{f.ml}}); margin-top: calc(var(--u) * {{f.mt}}); z-index: {{f.z}}; animation-delay: {{f.delay}}s"><span class="stm" style="top: calc(var(--u) * {{f.hr}})"></span><img class="lv" src="{{f.leaf}}" alt="" draggable="false" style="top: calc(var(--u) * {{f.l1}}); width: calc(var(--u) * {{f.lw}}); transform: translate(-50%,-100%) rotate(-58deg)"><img class="lv" src="{{f.leaf}}" alt="" draggable="false" style="top: calc(var(--u) * {{f.l2}}); width: calc(var(--u) * {{f.lw}}); transform: translate(-50%,-100%) rotate(54deg)"><span class="hd"><img src="{{f.src}}" alt="" draggable="false" style="filter: {{T.flowerFilter}}; transform: rotate({{f.rot}}deg)"></span></button>
 </sc-for>
 </div>
+</sc-if>
 
 <div class="topbar" style="position: absolute; top: 24px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; pointer-events: none; z-index: 5000">
-<header class="hdr" style="max-width: 320px; padding: 18px 20px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(8px); pointer-events: auto">
+<header class="hdr" style="max-width: 320px; padding: 18px 20px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; ; pointer-events: auto">
 <p class="lbl">Flowers of the Maldives</p>
 <h1 class="ttl" style="margin: 6px 0 0; font-size: {{T.t1}}; line-height: 1.02">A Little Island</h1>
 <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted)">Wander the garden and pick what you like. Picked plants grow back.</p>
 </header>
 <div class="ctl" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto">
-<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Style · optional</p>
+<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; ">Style · optional</p>
 <div class="chips" role="group" aria-label="Style of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
 <sc-for list="{{themes}}" as="th" hint-placeholder-count="5">
 <button type="button" class="chip {{th.cls}}" aria-pressed="{{th.on}}" onClick="{{th.pick}}">{{th.label}}</button>
 </sc-for>
 </div>
-<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; backdrop-filter: blur(8px)">Season · optional</p>
+<p class="lbl" style="padding: 5px 10px; background: var(--panel); border-radius: 99px; ">Season · optional</p>
 <div class="chips" role="group" aria-label="Season of the garden" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
 <sc-for list="{{seasons}}" as="se" hint-placeholder-count="3">
 <button type="button" class="chip {{se.cls}}" aria-pressed="{{se.on}}" onClick="{{se.pick}}">{{se.label}}</button>
@@ -157,19 +165,19 @@ body{margin:0}
 </div>
 
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-<div class="{{toastCls}}" aria-hidden="true" style="position: absolute; {{toastPos}}; left: {{toastLeft}}; transform: translateX(-50%); min-width: 250px; max-width: 80vw; padding: 13px 22px 14px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; text-align: center; pointer-events: none; backdrop-filter: blur(8px); z-index: 9500">
+<div class="{{toastCls}}" aria-hidden="true" style="position: absolute; {{toastPos}}; left: {{toastLeft}}; transform: translateX(-50%); min-width: 250px; max-width: 80vw; padding: 13px 22px 14px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; text-align: center; pointer-events: none; ; z-index: 9500">
 <div class="ttl" style="font-size: 28px; line-height: 1.1">{{toastTitle}}</div>
 <div style="margin-top: 4px; font-size: 13px; color: var(--ink)">{{toastSub}}</div>
 <sc-if value="{{toastHasTag}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 9px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">{{toastTag}}</div></sc-if>
 </div>
 </sc-if>
 
-<button class="btn" type="button" aria-label="Shuffle a curated bouquet" onClick="{{shuffleFromGarden}}" style="position: absolute; right: 24px; bottom: 102px; z-index: 5000; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: var(--panel); backdrop-filter: blur(8px)">
+<button class="btn" type="button" aria-label="Shuffle a curated bouquet" onClick="{{shuffleFromGarden}}" style="position: absolute; right: 24px; bottom: 102px; z-index: 5000; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: var(--panel); ">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
 Shuffle a bouquet
 </button>
 
-<button class="dock" type="button" aria-label="{{dockLabel}}" onClick="{{openCard}}" style="position: absolute; right: 24px; bottom: 24px; z-index: 5000; display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 8px 22px 8px 16px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; color: var(--ink); cursor: pointer; backdrop-filter: blur(8px)">
+<button class="dock" type="button" aria-label="{{dockLabel}}" onClick="{{openCard}}" style="position: absolute; right: 24px; bottom: 24px; z-index: 5000; display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 8px 22px 8px 16px; background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; color: var(--ink); cursor: pointer; ">
 <img src="{{vase.full}}" alt="" style="width: 40px; height: 42px">
 <span style="text-align: left"><span class="ttl" style="display: block; font-size: 24px; line-height: 1">Your bouquet</span><span style="display: block; margin-top: 5px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted)">{{dockCount}}</span></span>
 </button>
@@ -188,8 +196,8 @@ Shuffle a bouquet
 <div aria-hidden="true" style="position: absolute; left: {{shadow.l}}cqw; top: {{shadow.t}}cqw; width: {{shadow.w}}cqw; height: {{shadow.h}}cqw; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), transparent 70%); pointer-events: none"></div>
 <img src="{{vase.back}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none">
 
-<sc-for list="{{segs}}" as="s" hint-placeholder-count="0">
-<div class="sg" aria-hidden="true" style="position: absolute; left: {{s.x}}cqw; top: {{s.y}}cqw; width: {{s.w}}cqw; height: {{s.h}}cqw; margin-top: {{s.mt}}cqw; transform-origin: 0 50%; transform: rotate({{s.a}}deg); background: {{s.c}}; border-radius: 99px; pointer-events: none; z-index: {{s.z}}"></div>
+<sc-for list="{{stems}}" as="s" hint-placeholder-count="0">
+<svg class="sg" aria-hidden="true" viewBox="0 0 460 620" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: {{s.z}}"><defs><linearGradient id="sg{{s.id}}" gradientUnits="userSpaceOnUse" x1="{{s.x1}}" y1="{{s.y1}}" x2="{{s.x2}}" y2="{{s.y2}}"><stop offset="0" stop-color="{{s.c1}}"></stop><stop offset="1" stop-color="{{s.c2}}"></stop></linearGradient></defs><path d="{{s.d}}" style="d: path('{{s.d}}')" fill="none" stroke="url(#sg{{s.id}})" stroke-width="2.8" stroke-linecap="round"></path></svg>
 </sc-for>
 
 <sc-for list="{{leaves}}" as="l" hint-placeholder-count="0">
@@ -200,6 +208,9 @@ Shuffle a bouquet
 <button type="button" class="bl {{b.cls}}" aria-label="{{b.label}}" onPointerDown="{{b.down}}" onPointerMove="{{b.move}}" onPointerUp="{{b.up}}" onPointerCancel="{{b.up}}" onKeyDown="{{b.key}}" onClick="{{b.click}}" style="left: {{b.x}}cqw; top: {{b.y}}cqw; width: {{b.d}}cqw; height: {{b.d}}cqw; margin-left: {{b.ml}}cqw; margin-top: {{b.mt}}cqw; transform-origin: 50% {{b.oy}}%; transform: rotate({{b.rot}}deg); z-index: {{b.z}}"><img src="{{b.src}}" alt="" draggable="false" style="display: block; width: 100%; height: 100%; pointer-events: none; filter: {{T.flowerFilter}}"></button>
 </sc-for>
 
+<sc-if value="{{hasBadge}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="rmx" aria-label="Remove this flower from the bouquet" title="Remove" onPointerDown="{{badgeDown}}" onClick="{{badgeClick}}" style="left: {{badge.x}}cqw; top: {{badge.y}}cqw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-if>
 <img src="{{vase.front}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none; z-index: 999999">
 
 <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ true }}">
@@ -1252,7 +1263,7 @@ class Component extends DCLogic {
       var o = {
         x: m.x, y: m.y, w: m.w, ml: m.ml, mt: m.mt, z: m.z, delay: m.delay,
         src: m.type.src, name: m.type.name, en: m.type.en,
-        picked: isPicked, cls: isPicked ? 'picked' : '',
+        picked: isPicked, cls: (isPicked ? 'picked' : '') + ((Math.round(m.x * 10) % 3 === 0) ? ' sw' : ''),
         pick: function () { self.pick(m); }
       };
       if (!isLeaf) { o.h = m.h; o.hr = m.hr; o.l1 = m.l1; o.l2 = m.l2; o.lw = m.lw; o.rot = m.rot; o.leaf = ASSET.leaf; }
@@ -1261,7 +1272,7 @@ class Component extends DCLogic {
     var plantsF = garden.F.map(function (m) { return plant(m, false); });
     var plantsL = garden.L.map(function (m) { return plant(m, true); });
 
-    var blooms = [], segs = [], leaves = [];
+    var blooms = [], segs = [], stems = [], leaves = [], selBadge = null;
     items.forEach(function (it) {
       var ty = BY_ID[it.tid];
       var D = HEAD * ty.size * it.sc;
@@ -1278,6 +1289,8 @@ class Component extends DCLogic {
         var t = k / n, u = 1 - t;
         pts.push({ x: u * u * ax + 2 * u * t * cx + t * t * hx, y: u * u * ay + 2 * u * t * cy + t * t * hy });
       }
+      var cA = 'rgb(' + T.stemA[0] + ',' + T.stemA[1] + ',' + T.stemA[2] + ')', cB = 'rgb(' + T.stemB[0] + ',' + T.stemB[1] + ',' + T.stemB[2] + ')';
+      stems.push({ id: it.id, z: zs, d: 'M' + r3(ax) + ' ' + r3(ay) + 'Q' + r3(cx) + ' ' + r3(cy) + ' ' + r3(hx) + ' ' + r3(hy), x1: r3(ax), y1: r3(ay), x2: r3(hx), y2: r3(hy), c1: cA, c2: cB });
       for (var s = 0; s < n; s++) {
         var p0 = pts[s], p1 = pts[s + 1];
         var dx = p1.x - p0.x, dy = p1.y - p0.y;
@@ -1297,6 +1310,10 @@ class Component extends DCLogic {
         var side = (it.id % 2) ? 1 : -1;
         var lw = 24 * (0.8 + Math.min(it.sc, 1.3) * 0.25);
         leaves.push({ src: ASSET.leaf, x: r3(pts[li].x * K), y: r3(pts[li].y * K), w: r3(lw * K), h: r3(lw * 1.67 * K), a: r3(phi + side * 52), z: zs });
+      }
+      if (it.id === selId) {
+        var bx = hx * K + (-D * K / 2) + D * K, by = hy * K + (isL ? -D * K * 0.94 : -D * K / 2);
+        selBadge = { x: r3(clamp(bx, 4, 96)), y: r3(clamp(by, 4, 96)) };
       }
       blooms.push({
         x: r3(hx * K), y: r3(hy * K), d: r3(D * K),
@@ -1361,6 +1378,7 @@ class Component extends DCLogic {
 
     return {
       T: T,
+      gardenOn: !st.open,
       themes: themes,
       seasons: seasons,
       tabs: [['compose', 'Compose'], ['flowers', 'Add'], ['share', 'Share']].map(function (c) {
@@ -1395,6 +1413,7 @@ class Component extends DCLogic {
       plantsL: plantsL,
       blooms: blooms,
       segs: segs,
+      stems: stems,
       leaves: leaves,
       trayF: trayOf(FLOWERS),
       trayL: trayOf(FOLIAGE),
@@ -1422,6 +1441,10 @@ class Component extends DCLogic {
         if (sel) { var p = lim(!!sel.leaf, sel.x + 26, sel.y + 14); self.addItem(sel.tid, null, { x: p.x, y: p.y, rot: sel.rot + 14, sc: sel.sc }); }
       },
       removeSel: function () { if (sel) self.removeItem(sel.id); },
+      hasBadge: !!selBadge,
+      badge: selBadge || { x: 0, y: 0 },
+      badgeClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (sel) self.removeItem(sel.id); },
+      badgeDown: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
       deselect: function () { if (!self._drag) self.setState({ selId: 0 }); },
       toastOn: !!st.toastOn,
       toastCls: st.flip ? 'toastA' : 'toastB',
