@@ -49,19 +49,23 @@
       var tag = ch.tagName;
       if (tag === 'SC-IF') {
         var m = RE_ONE.exec(ch.getAttribute('value') || '');
+        dst.appendChild(document.createComment('['));
         if (m && look(m[1], scope, vals)) build(ch, dst, scope, vals);
+        dst.appendChild(document.createComment(']'));
         continue;
       }
       if (tag === 'SC-FOR') {
         var lm = RE_ONE.exec(ch.getAttribute('list') || '');
         var list = (lm && look(lm[1], scope, vals)) || [];
         var as = ch.getAttribute('as');
+        dst.appendChild(document.createComment('['));
         for (var k = 0; k < list.length; k++) {
           var sc = Object.create(null);
           for (var key in scope) sc[key] = scope[key];
           sc[as] = list[k];
           build(ch, dst, sc, vals);
         }
+        dst.appendChild(document.createComment(']'));
         continue;
       }
       var el = ch.namespaceURI === 'http://www.w3.org/2000/svg'
@@ -120,21 +124,63 @@
     bindHandlers(live);
   }
 
-  function morph(live, next) {
-    var lc = live.childNodes, nc = next.childNodes, i;
-    var max = Math.max(lc.length, nc.length);
-    for (i = 0; i < max; i++) {
-      var a = lc[i], b = nc[i];
-      if (!b) { while (live.childNodes.length > nc.length) live.removeChild(live.lastChild); break; }
-      if (!a) { live.appendChild(b.cloneNode(true)); transplant(live.lastChild, b); continue; }
-      if (a.nodeType !== b.nodeType || (a.nodeType === 1 && (a.localName !== b.localName))) {
-        var c = b.cloneNode(true); live.replaceChild(c, a); transplant(c, b); continue;
-      }
-      if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; continue; }
-      syncAttrs(a, b);
-      morph(a, b);
+  /* Children are compared in groups: every <sc-if>/<sc-for> is wrapped in "[" ... "]" comments, so a block that
+     appears or disappears never shifts the elements around it (which would rebuild them and replay animations). */
+  function toItems(nodes) {
+    var out = [], i = 0;
+    while (i < nodes.length) {
+      var n = nodes[i];
+      if (n.nodeType === 8 && n.data === '[') {
+        var depth = 1, j = i + 1;
+        while (j < nodes.length && depth > 0) {
+          var m = nodes[j];
+          if (m.nodeType === 8) { if (m.data === '[') depth++; else if (m.data === ']') depth--; }
+          j++;
+        }
+        out.push({ g: true, start: n, end: nodes[j - 1], inner: nodes.slice(i + 1, j - 1) });
+        i = j;
+      } else { out.push({ g: false, n: n }); i++; }
+    }
+    return out;
+  }
+  function srcNodes(it) { return it.g ? [it.start].concat(it.inner, [it.end]) : [it.n]; }
+  function removeItem(parent, it) {
+    if (!it.g) { parent.removeChild(it.n); return; }
+    var n = it.start;
+    while (n) { var nx = n.nextSibling; parent.removeChild(n); if (n === it.end) break; n = nx; }
+  }
+  function insertClones(parent, nodes, before) {
+    for (var i = 0; i < nodes.length; i++) {
+      var c = nodes[i].cloneNode(true);
+      parent.insertBefore(c, before);
+      transplant(c, nodes[i]);
     }
   }
+  function morphNode(parent, a, b) {
+    if (a.nodeType !== b.nodeType || (a.nodeType === 1 && a.localName !== b.localName)) {
+      var c = b.cloneNode(true); parent.replaceChild(c, a); transplant(c, b); return;
+    }
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    syncAttrs(a, b);
+    morphChildren(a, b);
+  }
+  function morphItems(parent, L, N, endRef) {
+    var max = Math.max(L.length, N.length);
+    for (var i = 0; i < max; i++) {
+      var a = L[i], b = N[i];
+      if (!b) { removeItem(parent, a); continue; }
+      if (!a) { insertClones(parent, srcNodes(b), endRef); continue; }
+      if (a.g && b.g) { morphItems(parent, toItems(a.inner), toItems(b.inner), a.end); continue; }
+      if (!a.g && !b.g) { morphNode(parent, a.n, b.n); continue; }
+      insertClones(parent, srcNodes(b), a.g ? a.start : a.n);
+      removeItem(parent, a);
+    }
+  }
+  function morphChildren(live, next) {
+    morphItems(live, toItems([].slice.call(live.childNodes)), toItems([].slice.call(next.childNodes)), null);
+  }
+  var morph = morphChildren;
   /* cloneNode drops our JS properties; copy handlers/values over the cloned subtree. */
   function transplant(clone, src) {
     if (clone.nodeType !== 1) return;
@@ -155,6 +201,7 @@
       morph(host, next);
     }
     inst.__mount = render;
+    try { if (inst.loadFromLocation) inst.loadFromLocation(); } catch (e) { }
     render();
     window.addEventListener('hashchange', function () { if (inst.loadFromLocation) inst.loadFromLocation(); });
     return inst;

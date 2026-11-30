@@ -1260,7 +1260,6 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    if (!this._shareChecked) { this._shareChecked = true; var me = this; setTimeout(function () { me.loadFromLocation(); }, 0); }
     var self = this;
     var st = this.S();
     var styleKey = st.style || 'all';
