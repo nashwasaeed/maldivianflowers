@@ -585,27 +585,42 @@ function decodeBouquet(raw) {
 function shortenUrl(longUrl) {
   var host = (typeof location !== 'undefined') ? location.hostname : '';
   if (!host || host === 'localhost' || host === '127.0.0.1' || location.protocol === 'file:') return Promise.resolve(null);
-  var api = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(longUrl);
+  var base = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(longUrl);
   function timeout(ms) { return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); }); }
-  function viaFetch() {
-    return Promise.race([fetch(api).then(function (r) { return r.json(); }), timeout(6000)]).then(function (j) {
-      if (j && j.shorturl) return j.shorturl;
-      throw new Error('no short url');
-    });
+  function viaFetch(api) {
+    return Promise.race([fetch(api).then(function (r) { return r.json(); }), timeout(6000)]);
   }
-  function viaJsonp() {
+  function viaJsonp(api) {
     return new Promise(function (res, rej) {
-      var cb = 'dcShort' + Date.now();
+      var cb = 'dcShort' + Date.now() + Math.floor(Math.random() * 1000);
       var s = document.createElement('script');
       var tm = setTimeout(function () { cleanup(); rej(new Error('timeout')); }, 6000);
       function cleanup() { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
-      window[cb] = function (j) { cleanup(); if (j && j.shorturl) res(j.shorturl); else rej(new Error('no short url')); };
+      window[cb] = function (j) { cleanup(); res(j || {}); };
       s.onerror = function () { cleanup(); rej(new Error('load')); };
       s.src = api + '&callback=' + cb;
       document.head.appendChild(s);
     });
   }
-  return viaFetch().catch(viaJsonp).catch(function () { return null; });
+  function call(api) { return viaFetch(api).catch(function () { return viaJsonp(api); }); }
+  function alias() {
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789', s = '';
+    for (var i = 0; i < 5; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return 'alittleisland_' + s;
+  }
+  /* A readable address like is.gd/alittleisland_k7x2p; if that name is taken or refused, fall back to a plain short one. */
+  function tryNamed(n) {
+    if (n >= 3) return Promise.resolve(null);
+    return call(base + '&shorturl=' + alias()).then(function (j) {
+      if (j && j.shorturl) return j.shorturl;
+      if (j && j.errorcode === 2) return tryNamed(n + 1);
+      return null;
+    });
+  }
+  return tryNamed(0).catch(function () { return null; }).then(function (u) {
+    if (u) return u;
+    return call(base).then(function (j) { return (j && j.shorturl) || null; }).catch(function () { return null; });
+  });
 }
 function loadPic(src) {
   return new Promise(function (res) {
