@@ -195,15 +195,15 @@ Shuffle a bouquet
 <img src="{{vase.back}}" alt="" draggable="false" style="position: absolute; left: {{vase.l}}cqw; top: {{vase.t}}cqw; width: {{vase.w}}cqw; height: {{vase.h}}cqw; pointer-events: none">
 
 <sc-for list="{{stems}}" as="s" hint-placeholder-count="0">
-<svg class="sg" aria-hidden="true" viewBox="0 0 460 620" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: {{s.z}}"><defs><linearGradient id="sg{{s.id}}" gradientUnits="userSpaceOnUse" x1="{{s.x1}}" y1="{{s.y1}}" x2="{{s.x2}}" y2="{{s.y2}}"><stop offset="0" stop-color="{{s.c1}}"></stop><stop offset="1" stop-color="{{s.c2}}"></stop></linearGradient></defs><path d="{{s.d}}" style="d: path('{{s.d}}')" fill="none" stroke="url(#sg{{s.id}})" stroke-width="2.8" stroke-linecap="round"></path></svg>
+<svg class="sg" data-id="{{s.id}}" aria-hidden="true" viewBox="0 0 460 620" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: {{s.z}}"><defs><linearGradient id="sg{{s.id}}" gradientUnits="userSpaceOnUse" x1="{{s.x1}}" y1="{{s.y1}}" x2="{{s.x2}}" y2="{{s.y2}}"><stop offset="0" stop-color="{{s.c1}}"></stop><stop offset="1" stop-color="{{s.c2}}"></stop></linearGradient></defs><path d="{{s.d}}" style="d: path('{{s.d}}')" fill="none" stroke="url(#sg{{s.id}})" stroke-width="2.8" stroke-linecap="round"></path></svg>
 </sc-for>
 
 <sc-for list="{{leaves}}" as="l" hint-placeholder-count="0">
-<img class="lf2" aria-hidden="true" src="{{l.src}}" alt="" draggable="false" style="position: absolute; left: {{l.x}}cqw; top: {{l.y}}cqw; width: {{l.w}}cqw; height: {{l.h}}cqw; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate({{l.a}}deg); filter: {{T.leafFilter}}; pointer-events: none; z-index: {{l.z}}">
+<img class="lf2" data-id="{{l.id}}" aria-hidden="true" src="{{l.src}}" alt="" draggable="false" style="position: absolute; left: {{l.x}}cqw; top: {{l.y}}cqw; width: {{l.w}}cqw; height: {{l.h}}cqw; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate({{l.a}}deg); filter: {{T.leafFilter}}; pointer-events: none; z-index: {{l.z}}">
 </sc-for>
 
 <sc-for list="{{blooms}}" as="b" hint-placeholder-count="0">
-<button type="button" class="bl {{b.cls}}" aria-label="{{b.label}}" onPointerDown="{{b.down}}" onPointerMove="{{b.move}}" onPointerUp="{{b.up}}" onPointerCancel="{{b.up}}" onKeyDown="{{b.key}}" onClick="{{b.click}}" style="left: {{b.x}}cqw; top: {{b.y}}cqw; width: {{b.d}}cqw; height: {{b.d}}cqw; margin-left: {{b.ml}}cqw; margin-top: {{b.mt}}cqw; transform-origin: 50% {{b.oy}}%; transform: rotate({{b.rot}}deg); z-index: {{b.z}}"><img src="{{b.src}}" alt="" draggable="false" style="display: block; width: 100%; height: 100%; pointer-events: none; filter: {{T.flowerFilter}}"></button>
+<button type="button" class="bl {{b.cls}}" data-id="{{b.id}}" aria-label="{{b.label}}" onPointerDown="{{b.down}}" onPointerMove="{{b.move}}" onPointerUp="{{b.up}}" onPointerCancel="{{b.up}}" onKeyDown="{{b.key}}" onClick="{{b.click}}" style="left: {{b.x}}cqw; top: {{b.y}}cqw; width: {{b.d}}cqw; height: {{b.d}}cqw; margin-left: {{b.ml}}cqw; margin-top: {{b.mt}}cqw; transform-origin: 50% {{b.oy}}%; transform: rotate({{b.rot}}deg); z-index: {{b.z}}"><img src="{{b.src}}" alt="" draggable="false" style="display: block; width: 100%; height: 100%; pointer-events: none; filter: {{T.flowerFilter}}"></button>
 </sc-for>
 
 <sc-if value="{{hasBadge}}" hint-placeholder-val="{{ false }}">
@@ -518,14 +518,14 @@ var LEAF_MINY = 150, LEAF_MAXY = 352;
 var MAX_ITEMS = 40;
 var HEAD = 96;
 var REGROW_MS = 7000;
-var ASSET = { frond: 'assets/frond.svg', leaf: 'assets/leaf.svg' };
+var ASSET = { frond: 'assets/frond.webp', leaf: 'assets/leaf.webp' };
 
 var DISP_SERIF = "'Cormorant Garamond', Georgia, serif";
 var THEMES = {
   tropical: {
     label: 'Tropical', ground: '#0B2B27',
     vignette: 'radial-gradient(circle at 50% 55%, transparent 58%, rgba(0,0,0,.30) 100%)',
-    garden: 'assets/garden-tropical.svg',
+    garden: 'assets/garden-tropical.webp',
     ink: '#EDEBDD', muted: '#B3C4BB', accent: '#F1D58E', onaccent: '#14201B',
     panel: 'rgba(7, 28, 24, 0.80)', line: 'rgba(255,255,255,.12)', line2: 'rgba(255,255,255,.22)', hover: 'rgba(255,255,255,.05)',
     card: '#0E2420', scrim: 'rgba(3, 14, 12, 0.84)',
@@ -534,12 +534,12 @@ var THEMES = {
     fsh: 'rgba(0,0,0,.45)',
     flowerFilter: 'saturate(1.1)', frondFilter: 'saturate(1.25) brightness(1.1)', frondOp: .7, leafFilter: 'none',
     stemA: [78, 125, 70], stemB: [120, 166, 92], stemT: '#5FAE63', stemBot: '#2F6A3C',
-    vase: { back: 'assets/vase-back.svg', front: 'assets/vase-front.svg', full: 'assets/vase-full.svg' }
+    vase: { back: 'assets/vase-back.webp', front: 'assets/vase-front.webp', full: 'assets/vase-full.webp' }
   },
   gothic: {
     label: 'Gothic', ground: '#0A080C',
     vignette: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,.66) 100%)',
-    garden: 'assets/garden-gothic.svg',
+    garden: 'assets/garden-gothic.webp',
     ink: '#E8DFE2', muted: '#A99BA4', accent: '#C9A863', onaccent: '#120C0E',
     panel: 'rgba(14, 9, 14, 0.84)', line: 'rgba(201,168,99,.20)', line2: 'rgba(201,168,99,.38)', hover: 'rgba(201,168,99,.06)',
     card: '#120D13', scrim: 'rgba(4, 2, 5, 0.9)',
@@ -548,12 +548,12 @@ var THEMES = {
     fsh: 'rgba(0,0,0,.7)',
     flowerFilter: 'saturate(.82) brightness(.9) contrast(1.1)', frondFilter: 'saturate(.35) brightness(.55) hue-rotate(110deg)', frondOp: .6, leafFilter: 'saturate(.5) brightness(.7)',
     stemA: [36, 62, 50], stemB: [68, 94, 72], stemT: '#3F6B55', stemBot: '#1B3327',
-    vase: { back: 'assets/vase-back-gothic.svg', front: 'assets/vase-front-gothic.svg', full: 'assets/vase-full-gothic.svg' }
+    vase: { back: 'assets/vase-back-gothic.webp', front: 'assets/vase-front-gothic.webp', full: 'assets/vase-full-gothic.webp' }
   },
   simple: {
     label: 'Simple', ground: '#EBE6DA',
     vignette: 'none',
-    garden: 'assets/garden-simple.svg',
+    garden: 'assets/garden-simple.webp',
     ink: '#23221F', muted: '#6B675D', accent: '#8F4E32', onaccent: '#FBF8F1',
     panel: 'rgba(250, 247, 240, 0.92)', line: 'rgba(0,0,0,.10)', line2: 'rgba(0,0,0,.24)', hover: 'rgba(0,0,0,.04)',
     card: '#FAF7F0', scrim: 'rgba(235, 230, 218, 0.9)',
@@ -562,12 +562,12 @@ var THEMES = {
     fsh: 'rgba(60,40,20,.30)',
     flowerFilter: 'none', frondFilter: 'none', frondOp: 0, leafFilter: 'saturate(.85)',
     stemA: [96, 128, 84], stemB: [132, 160, 108], stemT: '#7FA86F', stemBot: '#4F7A47',
-    vase: { back: 'assets/vase-back-simple.svg', front: 'assets/vase-front-simple.svg', full: 'assets/vase-full-simple.svg' }
+    vase: { back: 'assets/vase-back-simple.webp', front: 'assets/vase-front-simple.webp', full: 'assets/vase-full-simple.webp' }
   },
   botanical: {
     label: 'Botanical', ground: '#E3EBE0',
     vignette: 'radial-gradient(circle at 50% 50%, transparent 62%, rgba(40,70,50,.18) 100%)',
-    garden: 'assets/garden-botanical.svg',
+    garden: 'assets/garden-botanical.webp',
     ink: '#1F2E27', muted: '#566A5E', accent: '#2F6B4F', onaccent: '#F4F8F2',
     panel: 'rgba(244, 248, 240, 0.90)', line: 'rgba(31,46,39,.14)', line2: 'rgba(31,46,39,.30)', hover: 'rgba(47,107,79,.07)',
     card: '#F4F8F0', scrim: 'rgba(222, 234, 222, 0.90)',
@@ -576,12 +576,12 @@ var THEMES = {
     fsh: 'rgba(30,60,40,.28)',
     flowerFilter: 'saturate(.9)', frondFilter: 'none', frondOp: 0, leafFilter: 'saturate(.9)',
     stemA: [86, 132, 92], stemB: [128, 168, 118], stemT: '#6E9F6A', stemBot: '#3F6F4B',
-    vase: { back: 'assets/vase-back-botanical.svg', front: 'assets/vase-front-botanical.svg', full: 'assets/vase-full-botanical.svg' }
+    vase: { back: 'assets/vase-back-botanical.webp', front: 'assets/vase-front-botanical.webp', full: 'assets/vase-full-botanical.webp' }
   },
   sunset: {
     label: 'Sunset', ground: '#2B1230',
     vignette: 'radial-gradient(circle at 50% 55%, transparent 52%, rgba(30,8,30,.45) 100%)',
-    garden: 'assets/garden-sunset.svg',
+    garden: 'assets/garden-sunset.webp',
     ink: '#FFF1DC', muted: '#E7C4A4', accent: '#FFC46B', onaccent: '#2B1230',
     panel: 'rgba(43, 18, 48, 0.80)', line: 'rgba(255,214,160,.18)', line2: 'rgba(255,214,160,.36)', hover: 'rgba(255,214,160,.07)',
     card: '#35173A', scrim: 'rgba(24, 8, 28, 0.86)',
@@ -590,7 +590,7 @@ var THEMES = {
     fsh: 'rgba(30,5,30,.55)',
     flowerFilter: 'saturate(1.15) sepia(.12)', frondFilter: 'saturate(1.2) sepia(.25) brightness(1.05)', frondOp: .55, leafFilter: 'sepia(.2) saturate(1.05)',
     stemA: [96, 120, 56], stemB: [150, 160, 76], stemT: '#9BAA55', stemBot: '#566A30',
-    vase: { back: 'assets/vase-back-sunset.svg', front: 'assets/vase-front-sunset.svg', full: 'assets/vase-full-sunset.svg' }
+    vase: { back: 'assets/vase-back-sunset.webp', front: 'assets/vase-front-sunset.webp', full: 'assets/vase-full-sunset.webp' }
   }
 };
 var THEME_ORDER = ['tropical', 'gothic', 'simple', 'botanical', 'sunset'];
@@ -603,45 +603,45 @@ var FILTERS = {
 };
 
 var FLOWERS = [
-  { id: 'finifenmaa', name: 'Finifenmaa', en: 'Pink rose', sci: '', note: 'The national flower of the Maldives.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: '', size: 0.77, src: 'assets/finifenmaa.svg' },
-  { id: 'saimaa', name: 'Saimaa', en: 'Hibiscus', sci: 'Hibiscus rosa-sinensis', note: 'A bold red bloom by the gate.', tag: 'Grown in island gardens', cm: 12, dim: 'across', peak: '', size: 1.14, src: 'assets/saimaa.svg' },
-  { id: 'bodu-gulchampa', name: 'Bodu gulchampa', en: 'Frangipani', sci: 'Plumeria obtusa', note: 'White petals with a sunny heart.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: '', size: 0.61, src: 'assets/bodu-gulchampa.svg' },
-  { id: 'boaganvilla', name: 'Boaganvilla', en: 'Bougainvillea', sci: 'Bougainvillea spectabilis', note: 'Papery magenta along the walls.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: 'iruvai', size: 0.81, src: 'assets/boaganvilla.svg' },
-  { id: 'kudhirathmaa', name: 'Kudhirathmaa', en: 'Ixora', sci: 'Ixora coccinea', note: 'A dome of tiny red flowers.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: '', size: 1.08, src: 'assets/kudhirathmaa.svg' },
-  { id: 'malikuruva', name: 'Malikuruva', en: 'Periwinkle', sci: 'Catharanthus roseus', note: 'Pink, with a dark little eye.', tag: 'Grown in island gardens', cm: 3.5, dim: 'across', peak: '', size: 0.36, src: 'assets/malikuruva.svg' },
-  { id: 'nanreethimaa', name: 'Nanreethimaa', en: 'Butterfly pea', sci: 'Clitoria ternatea', note: 'The deepest blue on the island.', tag: 'Grown in island gardens', cm: 4.5, dim: 'across', peak: 'hulhangu', size: 0.54, src: 'assets/nanreethimaa.svg' },
-  { id: 'bokarumaa', name: 'Bokarumaa', en: 'Yellow trumpet flower', sci: 'Tecoma stans', note: 'Sunny trumpets in island gardens.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: 'iruvai', size: 0.57, src: 'assets/bokarumaa.svg' },
-  { id: 'raiykandholhu', name: 'Raiykandholhu', en: 'Boat lily', sci: 'Tradescantia spathacea', note: 'Small white flowers tucked in purple boats.', tag: 'Grown in island gardens', cm: 4, dim: 'across', peak: '', size: 0.44, src: 'assets/raiykandholhu.svg' },
-  { id: 'viha-lagondi', name: 'Viha lagondi', en: 'Flame lily', sci: 'Gloriosa superba', note: 'Fiery, and poisonous: the name means poisonous Adam’s apple.', tag: 'Grown in island gardens', cm: 10, dim: 'across', peak: 'hulhangu', size: 1.01, src: 'assets/viha-lagondi.svg' },
-  { id: 'kashikothan', name: 'Kashikothan', en: 'Lantana', sci: 'Lantana camara', note: 'Clusters that shift from gold to rose.', tag: 'Grows wild on the islands', cm: 3.5, dim: 'across', peak: '', size: 0.46, src: 'assets/kashikothan.svg' },
-  { id: 'dhiggaa', name: 'Dhiggaa', en: 'Sea hibiscus', sci: 'Hibiscus tiliaceus', note: 'Yellow at first, deepening to orange as it ages.', tag: 'Grows wild on the islands', cm: 7, dim: 'across', peak: '', size: 0.67, src: 'assets/dhiggaa.svg' },
-  { id: 'magoo', name: 'Magoo', en: 'Beach naupaka', sci: 'Scaevola taccada', note: 'The half-flower that lines the beaches.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.27, src: 'assets/magoo.svg' },
-  { id: 'boashi', name: 'Boashi', en: 'Beach heliotrope', sci: 'Tournefortia argentea', note: 'Tiny white blooms in soft curls.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/boashi.svg' },
-  { id: 'kaani', name: 'Kaani', en: 'Beach cordia', sci: 'Cordia subcordata', note: 'Bright orange trumpets by the shore.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.43, src: 'assets/kaani.svg' },
-  { id: 'uni', name: 'Uni', en: 'Beach gardenia', sci: 'Guettarda speciosa', note: 'Opens white and fragrant at night.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.58, src: 'assets/uni.svg' },
-  { id: 'funa', name: 'Funa', en: 'Alexandrian laurel', sci: 'Calophyllum inophyllum', note: 'White petals around a burst of gold.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.35, src: 'assets/funa.svg' },
-  { id: 'kinbi', name: 'Kinbi', en: 'Sea poison tree', sci: 'Barringtonia asiatica', note: 'Pompom blooms that open at night.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: '', size: 1.11, src: 'assets/kinbi.svg' },
-  { id: 'bodu-veliveyo', name: 'Bodu veliveyo', en: 'Beach morning glory', sci: 'Ipomoea pes-caprae', note: 'Creeps across the sand toward the sea.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.52, src: 'assets/bodu-veliveyo.svg' },
-  { id: 'maakandholhu', name: 'Maakandholhu', en: 'Spider lily', sci: 'Crinum asiaticum', note: 'Long white petals like fine threads.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: 'hulhangu', size: 1.11, src: 'assets/maakandholhu.svg' },
-  { id: 'kuredhi', name: 'Kuredhi', en: 'Coastal ironwood', sci: 'Pemphis acidula', note: 'Tiny crinkled flowers on the shoreline.', tag: 'Grows wild on the islands', cm: 3, dim: 'across', peak: '', size: 0.53, src: 'assets/kuredhi.svg' },
-  { id: 'ruvaa', name: 'Ruvaa', en: 'Giant milkweed', sci: 'Calotropis gigantea', note: 'Lilac stars with a little white crown.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.46, src: 'assets/ruvaa.svg' },
-  { id: 'halaveli', name: 'Halaveli', en: 'Bay cedar', sci: 'Suriana maritima', note: 'Small yellow flowers by the shore.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.36, src: 'assets/halaveli.svg' },
-  { id: 'fusthulhaa', name: 'Fusthulhaa', en: 'Necklace pod', sci: 'Sophora tomentosa', note: 'Yellow pea flowers on a long stem.', tag: 'Grows wild on the islands', cm: 12, dim: 'long', peak: '', size: 1.24, src: 'assets/fusthulhaa.svg' },
-  { id: 'irudheymaa', name: 'Irudheymaa', en: 'Arabian jasmine', sci: 'Jasminum sambac', note: 'Layered white petals, sweet in the evening.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: '', size: 0.32, src: 'assets/irudheymaa.svg' },
-  { id: 'karankaa', name: 'Karankaa', en: 'Butterfly ginger lily', sci: 'Hedychium coronarium', note: 'A white, fragrant flower shaped like a butterfly.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: 'hulhangu', size: 1.12, src: 'assets/karankaa.svg' },
-  { id: 'asurumaa', name: 'Asurumaa', en: 'Four o’clock flower', sci: 'Mirabilis jalapa', note: 'Opens in the late afternoon.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: 'hulhangu', size: 0.32, src: 'assets/asurumaa.svg' },
-  { id: 'kaneeru', name: 'Kaneeru', en: 'Oleander', sci: 'Nerium oleander', note: 'Pink and pretty, but every part is poisonous.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: '', size: 0.51, src: 'assets/kaneeru.svg' },
-  { id: 'badikulhi', name: 'Badikulhi maa', en: 'Firecracker plant', sci: 'Russelia equisetiformis', note: 'Red tubes that spill from slender stems.', tag: 'Grown in island gardens', cm: 14, dim: 'long', peak: '', size: 1.57, src: 'assets/badikulhi.svg' },
-  { id: 'thaalhafilimaa', name: 'Thaalhafilimaa', en: 'Morning glory', sci: 'Ipomoea purpurea', note: 'A violet trumpet that opens with the sun.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: 'hulhangu', size: 0.59, src: 'assets/thaalhafilimaa.svg' },
-  { id: 'dhungethi', name: 'Dhungethi', en: 'Seaside clerodendrum', sci: 'Volkameria inermis', note: 'White flowers with long, curling violet stamens.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/dhungethi.svg' }
+  { id: 'finifenmaa', name: 'Finifenmaa', en: 'Pink rose', sci: '', note: 'The national flower of the Maldives.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: '', size: 0.77, src: 'assets/finifenmaa.webp' },
+  { id: 'saimaa', name: 'Saimaa', en: 'Hibiscus', sci: 'Hibiscus rosa-sinensis', note: 'A bold red bloom by the gate.', tag: 'Grown in island gardens', cm: 12, dim: 'across', peak: '', size: 1.14, src: 'assets/saimaa.webp' },
+  { id: 'bodu-gulchampa', name: 'Bodu gulchampa', en: 'Frangipani', sci: 'Plumeria obtusa', note: 'White petals with a sunny heart.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: '', size: 0.61, src: 'assets/bodu-gulchampa.webp' },
+  { id: 'boaganvilla', name: 'Boaganvilla', en: 'Bougainvillea', sci: 'Bougainvillea spectabilis', note: 'Papery magenta along the walls.', tag: 'Grown in island gardens', cm: 7, dim: 'across', peak: 'iruvai', size: 0.81, src: 'assets/boaganvilla.webp' },
+  { id: 'kudhirathmaa', name: 'Kudhirathmaa', en: 'Ixora', sci: 'Ixora coccinea', note: 'A dome of tiny red flowers.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: '', size: 1.08, src: 'assets/kudhirathmaa.webp' },
+  { id: 'malikuruva', name: 'Malikuruva', en: 'Periwinkle', sci: 'Catharanthus roseus', note: 'Pink, with a dark little eye.', tag: 'Grown in island gardens', cm: 3.5, dim: 'across', peak: '', size: 0.36, src: 'assets/malikuruva.webp' },
+  { id: 'nanreethimaa', name: 'Nanreethimaa', en: 'Butterfly pea', sci: 'Clitoria ternatea', note: 'The deepest blue on the island.', tag: 'Grown in island gardens', cm: 4.5, dim: 'across', peak: 'hulhangu', size: 0.54, src: 'assets/nanreethimaa.webp' },
+  { id: 'bokarumaa', name: 'Bokarumaa', en: 'Yellow trumpet flower', sci: 'Tecoma stans', note: 'Sunny trumpets in island gardens.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: 'iruvai', size: 0.57, src: 'assets/bokarumaa.webp' },
+  { id: 'raiykandholhu', name: 'Raiykandholhu', en: 'Boat lily', sci: 'Tradescantia spathacea', note: 'Small white flowers tucked in purple boats.', tag: 'Grown in island gardens', cm: 4, dim: 'across', peak: '', size: 0.44, src: 'assets/raiykandholhu.webp' },
+  { id: 'viha-lagondi', name: 'Viha lagondi', en: 'Flame lily', sci: 'Gloriosa superba', note: 'Fiery, and poisonous: the name means poisonous Adam’s apple.', tag: 'Grown in island gardens', cm: 10, dim: 'across', peak: 'hulhangu', size: 1.01, src: 'assets/viha-lagondi.webp' },
+  { id: 'kashikothan', name: 'Kashikothan', en: 'Lantana', sci: 'Lantana camara', note: 'Clusters that shift from gold to rose.', tag: 'Grows wild on the islands', cm: 3.5, dim: 'across', peak: '', size: 0.46, src: 'assets/kashikothan.webp' },
+  { id: 'dhiggaa', name: 'Dhiggaa', en: 'Sea hibiscus', sci: 'Hibiscus tiliaceus', note: 'Yellow at first, deepening to orange as it ages.', tag: 'Grows wild on the islands', cm: 7, dim: 'across', peak: '', size: 0.67, src: 'assets/dhiggaa.webp' },
+  { id: 'magoo', name: 'Magoo', en: 'Beach naupaka', sci: 'Scaevola taccada', note: 'The half-flower that lines the beaches.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.27, src: 'assets/magoo.webp' },
+  { id: 'boashi', name: 'Boashi', en: 'Beach heliotrope', sci: 'Tournefortia argentea', note: 'Tiny white blooms in soft curls.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/boashi.webp' },
+  { id: 'kaani', name: 'Kaani', en: 'Beach cordia', sci: 'Cordia subcordata', note: 'Bright orange trumpets by the shore.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.43, src: 'assets/kaani.webp' },
+  { id: 'uni', name: 'Uni', en: 'Beach gardenia', sci: 'Guettarda speciosa', note: 'Opens white and fragrant at night.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.58, src: 'assets/uni.webp' },
+  { id: 'funa', name: 'Funa', en: 'Alexandrian laurel', sci: 'Calophyllum inophyllum', note: 'White petals around a burst of gold.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.35, src: 'assets/funa.webp' },
+  { id: 'kinbi', name: 'Kinbi', en: 'Sea poison tree', sci: 'Barringtonia asiatica', note: 'Pompom blooms that open at night.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: '', size: 1.11, src: 'assets/kinbi.webp' },
+  { id: 'bodu-veliveyo', name: 'Bodu veliveyo', en: 'Beach morning glory', sci: 'Ipomoea pes-caprae', note: 'Creeps across the sand toward the sea.', tag: 'Grows wild on the islands', cm: 5, dim: 'across', peak: '', size: 0.52, src: 'assets/bodu-veliveyo.webp' },
+  { id: 'maakandholhu', name: 'Maakandholhu', en: 'Spider lily', sci: 'Crinum asiaticum', note: 'Long white petals like fine threads.', tag: 'Grows wild on the islands', cm: 11, dim: 'across', peak: 'hulhangu', size: 1.11, src: 'assets/maakandholhu.webp' },
+  { id: 'kuredhi', name: 'Kuredhi', en: 'Coastal ironwood', sci: 'Pemphis acidula', note: 'Tiny crinkled flowers on the shoreline.', tag: 'Grows wild on the islands', cm: 3, dim: 'across', peak: '', size: 0.53, src: 'assets/kuredhi.webp' },
+  { id: 'ruvaa', name: 'Ruvaa', en: 'Giant milkweed', sci: 'Calotropis gigantea', note: 'Lilac stars with a little white crown.', tag: 'Grows wild on the islands', cm: 4, dim: 'across', peak: '', size: 0.46, src: 'assets/ruvaa.webp' },
+  { id: 'halaveli', name: 'Halaveli', en: 'Bay cedar', sci: 'Suriana maritima', note: 'Small yellow flowers by the shore.', tag: 'Grows wild on the islands', cm: 2.5, dim: 'across', peak: '', size: 0.36, src: 'assets/halaveli.webp' },
+  { id: 'fusthulhaa', name: 'Fusthulhaa', en: 'Necklace pod', sci: 'Sophora tomentosa', note: 'Yellow pea flowers on a long stem.', tag: 'Grows wild on the islands', cm: 12, dim: 'long', peak: '', size: 1.24, src: 'assets/fusthulhaa.webp' },
+  { id: 'irudheymaa', name: 'Irudheymaa', en: 'Arabian jasmine', sci: 'Jasminum sambac', note: 'Layered white petals, sweet in the evening.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: '', size: 0.32, src: 'assets/irudheymaa.webp' },
+  { id: 'karankaa', name: 'Karankaa', en: 'Butterfly ginger lily', sci: 'Hedychium coronarium', note: 'A white, fragrant flower shaped like a butterfly.', tag: 'Grown in island gardens', cm: 9, dim: 'across', peak: 'hulhangu', size: 1.12, src: 'assets/karankaa.webp' },
+  { id: 'asurumaa', name: 'Asurumaa', en: 'Four o’clock flower', sci: 'Mirabilis jalapa', note: 'Opens in the late afternoon.', tag: 'Grown in island gardens', cm: 3, dim: 'across', peak: 'hulhangu', size: 0.32, src: 'assets/asurumaa.webp' },
+  { id: 'kaneeru', name: 'Kaneeru', en: 'Oleander', sci: 'Nerium oleander', note: 'Pink and pretty, but every part is poisonous.', tag: 'Grown in island gardens', cm: 5, dim: 'across', peak: '', size: 0.51, src: 'assets/kaneeru.webp' },
+  { id: 'badikulhi', name: 'Badikulhi maa', en: 'Firecracker plant', sci: 'Russelia equisetiformis', note: 'Red tubes that spill from slender stems.', tag: 'Grown in island gardens', cm: 14, dim: 'long', peak: '', size: 1.57, src: 'assets/badikulhi.webp' },
+  { id: 'thaalhafilimaa', name: 'Thaalhafilimaa', en: 'Morning glory', sci: 'Ipomoea purpurea', note: 'A violet trumpet that opens with the sun.', tag: 'Grown in island gardens', cm: 6, dim: 'across', peak: 'hulhangu', size: 0.59, src: 'assets/thaalhafilimaa.webp' },
+  { id: 'dhungethi', name: 'Dhungethi', en: 'Seaside clerodendrum', sci: 'Volkameria inermis', note: 'White flowers with long, curling violet stamens.', tag: 'Grows wild on the islands', cm: 8, dim: 'across', peak: '', size: 0.92, src: 'assets/dhungethi.webp' }
 ];
 var FOLIAGE = [
-  { id: 'screwpine', name: 'Boa kashikeyo', en: 'Screwpine', sci: 'Pandanus tectorius', note: 'Long spiny leaves, woven into mats and baskets.', tag: 'Common along the shore', size: 2.2, gs: 2.9, leaf: true, src: 'assets/foliage-screwpine.svg' },
-  { id: 'coconut', name: 'Ruh', en: 'Coconut frond', sci: 'Cocos nucifera', note: 'Palm leaves, long used for thatch.', tag: 'On every island', size: 2.4, gs: 3.2, leaf: true, src: 'assets/foliage-coconut.svg' },
-  { id: 'fern', name: 'Sword fern', en: 'Fern', sci: 'Nephrolepis', note: 'A soft green frond to fill out the bouquet.', tag: '', size: 2.2, gs: 2.8, leaf: true, src: 'assets/foliage-fern.svg' },
-  { id: 'breadfruit', name: 'Banbukeyo', en: 'Breadfruit leaf', sci: 'Artocarpus altilis', note: 'Broad, lobed leaves from a tree of home gardens.', tag: 'Grown in island gardens', size: 2.1, gs: 2.7, leaf: true, src: 'assets/foliage-breadfruit.svg' },
-  { id: 'seahibiscus', name: 'Dhiggaa leaf', en: 'Sea hibiscus leaf', sci: 'Hibiscus tiliaceus', note: 'Heart-shaped leaves of the shoreline hibiscus.', tag: 'Grows wild on the islands', size: 1.9, gs: 2.5, leaf: true, src: 'assets/foliage-seahibiscus.svg' },
-  { id: 'coleus', name: 'Kokaagas', en: 'Coleus', sci: 'Coleus scutellarioides', note: 'Velvet wine-red leaves from the garden bed.', tag: 'Grown in island gardens', size: 2.0, gs: 2.6, leaf: true, src: 'assets/foliage-coleus.svg' }
+  { id: 'screwpine', name: 'Boa kashikeyo', en: 'Screwpine', sci: 'Pandanus tectorius', note: 'Long spiny leaves, woven into mats and baskets.', tag: 'Common along the shore', size: 2.2, gs: 2.9, leaf: true, src: 'assets/foliage-screwpine.webp' },
+  { id: 'coconut', name: 'Ruh', en: 'Coconut frond', sci: 'Cocos nucifera', note: 'Palm leaves, long used for thatch.', tag: 'On every island', size: 2.4, gs: 3.2, leaf: true, src: 'assets/foliage-coconut.webp' },
+  { id: 'fern', name: 'Sword fern', en: 'Fern', sci: 'Nephrolepis', note: 'A soft green frond to fill out the bouquet.', tag: '', size: 2.2, gs: 2.8, leaf: true, src: 'assets/foliage-fern.webp' },
+  { id: 'breadfruit', name: 'Banbukeyo', en: 'Breadfruit leaf', sci: 'Artocarpus altilis', note: 'Broad, lobed leaves from a tree of home gardens.', tag: 'Grown in island gardens', size: 2.1, gs: 2.7, leaf: true, src: 'assets/foliage-breadfruit.webp' },
+  { id: 'seahibiscus', name: 'Dhiggaa leaf', en: 'Sea hibiscus leaf', sci: 'Hibiscus tiliaceus', note: 'Heart-shaped leaves of the shoreline hibiscus.', tag: 'Grows wild on the islands', size: 1.9, gs: 2.5, leaf: true, src: 'assets/foliage-seahibiscus.webp' },
+  { id: 'coleus', name: 'Kokaagas', en: 'Coleus', sci: 'Coleus scutellarioides', note: 'Velvet wine-red leaves from the garden bed.', tag: 'Grown in island gardens', size: 2.0, gs: 2.6, leaf: true, src: 'assets/foliage-coleus.webp' }
 ];
 var ALL = FLOWERS.concat(FOLIAGE);
 var BY_ID = {};
@@ -917,6 +917,28 @@ function drawBouquetPicture(v) {
     g.fillText('A LITTLE ISLAND · FLOWERS OF THE MALDIVES', tx, H - 40);
     return new Promise(function (res, rej) { c.toBlob(function (bl) { if (bl) res(bl); else rej(new Error('blob')); }, 'image/png'); });
   });
+}
+/* Geometry of one stem during a drag, so the page can move it directly without redrawing everything. Mirrors renderVals. */
+function dragGeom(it) {
+  var ty = BY_ID[it.tid], D = HEAD * ty.size * it.sc, isL = !!ty.leaf, hx = it.x, hy = it.y;
+  var ax = 230 + clamp((hx - 230) * 0.2, -30, 30), ay = MOUTH_Y;
+  var cx = ax + (hx - ax) * 0.2, cy = ay - (ay - hy) * 0.62;
+  var len = Math.sqrt((hx - ax) * (hx - ax) + (hy - ay) * (hy - ay));
+  var n = Math.max(8, Math.round(len / 20));
+  function pt(k) { var q = k / n, u = 1 - q; return { x: u * u * ax + 2 * u * q * cx + q * q * hx, y: u * u * ay + 2 * u * q * cy + q * q * hy }; }
+  var g = {
+    bx: r3(hx * K), by: r3(hy * K),
+    rot: Math.round(isL ? it.rot + Math.atan2(hx - cx, cy - hy) * 180 / Math.PI * 0.5 : it.rot),
+    isL: isL,
+    stem: { d: 'M' + r3(ax) + ' ' + r3(ay) + 'Q' + r3(cx) + ' ' + r3(cy) + ' ' + r3(hx) + ' ' + r3(hy), x1: r3(ax), y1: r3(ay), x2: r3(hx), y2: r3(hy) },
+    tb: { x: r3(clamp(hx * K, 22, 78)), y: r3(clamp(hy * K + (isL ? -D * K * 0.94 : -D * K / 2) - 1.5, 11, 96)) }
+  };
+  if (!isL) {
+    var li = Math.round(n * 0.42), a0 = pt(Math.max(0, li - 1)), a1 = pt(Math.min(n, li + 1)), pl = pt(li);
+    var phi = Math.atan2(a1.x - a0.x, -(a1.y - a0.y)) * 180 / Math.PI;
+    g.leaf = { x: r3(pl.x * K), y: r3(pl.y * K), a: r3(phi + ((it.id % 2) ? 1 : -1) * 52) };
+  }
+  return g;
 }
 function describeItems(items) {
   var names = [], seen = {};
@@ -1409,7 +1431,7 @@ class Component extends DCLogic {
     if (!stage || !it) return;
     var rect = stage.getBoundingClientRect();
     var z = (this.S().zTop || 0) + 1;
-    this._drag = { id: id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ix: it.x, iy: it.y, leaf: !!it.leaf, scale: (rect.width / STAGE_W) || 1, moved: false };
+    this._drag = { id: id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ix: it.x, iy: it.y, leaf: !!it.leaf, scale: (rect.width / STAGE_W) || 1, moved: false, stage: stage, el: el };
     try { el.setPointerCapture(e.pointerId); } catch (err) { }
     var items = (this.S().items || []).map(function (i) {
       if (i.id !== id) return i;
@@ -1424,15 +1446,50 @@ class Component extends DCLogic {
     if (d.pid !== undefined && e.pointerId !== undefined && d.pid !== e.pointerId) return;
     var dx = (e.clientX - d.sx) / d.scale, dy = (e.clientY - d.sy) / d.scale;
     if (!d.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
-    d.moved = true;
     var p = lim(d.leaf, d.ix + dx, d.iy + dy);
-    this.patch(id, function () { return { x: p.x, y: p.y }; });
+    var items = this.S().items || [], cur = null, i;
+    for (i = 0; i < items.length; i++) { if (items[i].id === id) { cur = items[i]; break; } }
+    if (!cur) return;
+    var moved = {}; for (var k in cur) { moved[k] = cur[k]; } moved.x = p.x; moved.y = p.y;
+    var next = items.slice(); next[i] = moved;
+    var st = this.S();
+    var stage = d.stage;
+    /* fast path: move just this stem's pieces; the full redraw happens when the finger lifts */
+    if (stage && stage.querySelector) {
+      if (!d.moved) {
+        stage.setAttribute('data-drag', '1');
+        var q = stage.querySelectorAll('[data-id="' + id + '"]');
+        d.layers = [];
+        for (var qi = 0; qi < q.length; qi++) { q[qi].style.willChange = 'transform'; d.layers.push(q[qi]); }
+      }
+      this.state = Object.assign({}, st, { items: next });
+      d.moved = true;
+      var g = dragGeom(moved);
+      var bl = d.el;
+      if (bl && bl.style) { bl.style.left = g.bx + 'cqw'; bl.style.top = g.by + 'cqw'; if (g.isL) bl.style.transform = 'rotate(' + g.rot + 'deg)'; }
+      var sv = stage.querySelector('svg.sg[data-id="' + id + '"]');
+      if (sv) {
+        var path = sv.querySelector('path'), lg = sv.querySelector('linearGradient');
+        if (path) { path.setAttribute('d', g.stem.d); path.style.setProperty('d', "path('" + g.stem.d + "')"); }
+        if (lg) { lg.setAttribute('x1', g.stem.x1); lg.setAttribute('y1', g.stem.y1); lg.setAttribute('x2', g.stem.x2); lg.setAttribute('y2', g.stem.y2); }
+      }
+      if (g.leaf) {
+        var lf = stage.querySelector('img.lf2[data-id="' + id + '"]');
+        if (lf) { lf.style.left = g.leaf.x + 'cqw'; lf.style.top = g.leaf.y + 'cqw'; lf.style.transform = 'translate(-50%, -100%) rotate(' + g.leaf.a + 'deg)'; }
+      }
+      var tbx = stage.querySelector('.tbar');
+      if (tbx) { tbx.style.left = g.tb.x + 'cqw'; tbx.style.top = g.tb.y + 'cqw'; }
+      return;
+    }
+    d.moved = true;
+    this.setState({ items: next });
   }
 
   endDrag(id, e) {
     var d = this._drag;
     this._drag = null;
     try { if (e && e.currentTarget && d) { e.currentTarget.releasePointerCapture(e.pointerId); } } catch (err) { }
+    if (d && d.layers) { for (var li = 0; li < d.layers.length; li++) { d.layers[li].style.willChange = ''; } }
     this.setState({ dragTick: (this.S().dragTick || 0) + 1 });
   }
 
@@ -1515,14 +1572,14 @@ class Component extends DCLogic {
         var phi = Math.atan2(a1.x - a0.x, -(a1.y - a0.y)) * 180 / Math.PI;
         var side = (it.id % 2) ? 1 : -1;
         var lw = 24 * (0.8 + Math.min(it.sc, 1.3) * 0.25);
-        leaves.push({ src: ASSET.leaf, x: r3(pts[li].x * K), y: r3(pts[li].y * K), w: r3(lw * K), h: r3(lw * 1.67 * K), a: r3(phi + side * 52), z: zs });
+        leaves.push({ id: it.id, src: ASSET.leaf, x: r3(pts[li].x * K), y: r3(pts[li].y * K), w: r3(lw * K), h: r3(lw * 1.67 * K), a: r3(phi + side * 52), z: zs });
       }
       if (it.id === selId) {
         var topY = hy * K + (isL ? -D * K * 0.94 : -D * K / 2);
         selBadge = { x: r3(clamp(hx * K, 22, 78)), y: r3(clamp(topY - 1.5, 11, 96)) };
       }
       blooms.push({
-        x: r3(hx * K), y: r3(hy * K), d: r3(D * K),
+        id: it.id, x: r3(hx * K), y: r3(hy * K), d: r3(D * K),
         ml: r3(-D * K / 2), mt: r3(isL ? -D * K * 0.94 : -D * K / 2), oy: isL ? 94 : 50,
         rot: Math.round(isL ? it.rot + tang * 0.5 : it.rot), z: zb,
         cls: it.id === selId ? 'sel' : '', src: ty.src,
